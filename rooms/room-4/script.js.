@@ -1,12 +1,6 @@
 const number = 4;
 const next = "../room-5/index.html";
 
-// SHA-256 для "МЕТР" та "метр"
-const validHashes = new Set([
-  "94c19991248511819318389cf64759f87c9f23bb1d84e9020f02267b604e0580", // МЕТР
-  "8e4c51e5b21922592c81c7417597461d0db91a3875645cb657331727b9a2417b"  // метр
-]);
-
 const form = document.getElementById("answer-form");
 const input = document.getElementById("answer-input");
 const message = document.getElementById("message");
@@ -22,21 +16,32 @@ async function sha256Hex(text) {
     .join("");
 }
 
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const value = input.value.trim();
-  const hash = await sha256Hex(value);
+// Хеш обчислюється автоматично для "МЕТР"
+const targetHashPromise = sha256Hex("МЕТР");
 
-  if (validHashes.has(hash)) {
-    message.textContent = "Код вірний! Переходимо далі...";
-    window.location.href = next;
-    return;
-  }
+if (form && input) {
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-  wrongAttempts += 1;
-  message.textContent = `Невірний код. Помилок: ${wrongAttempts} з 3.`;
+    const cleaned = input.value.trim().toUpperCase();
+    const userHash = await sha256Hex(cleaned);
+    const targetHash = await targetHashPromise;
 
-  if (wrongAttempts >= 3 && hint) {
-    hint.hidden = false;
-  }
-});
+    if (userHash === targetHash) {
+      if (message) {
+        message.textContent = "Код вірний! Переходимо до кімнати 5...";
+      }
+      window.location.href = next;
+      return;
+    }
+
+    wrongAttempts += 1;
+    if (message) {
+      message.textContent = `Невірний код. Помилок: ${wrongAttempts} з 3.`;
+    }
+
+    if (wrongAttempts >= 3 && hint) {
+      hint.hidden = false;
+    }
+  });
+}
