@@ -1,0 +1,88 @@
+.site-header {
+  text-align: center;
+  margin-bottom: 24px;
+  font-family: Arial, sans-serif;
+}
+
+.site-header h1 {
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  margin: 0;
+  color: #475569;
+  font-size: 16px;
+}
+
+.filters-bar {
+  max-width: 1120px;
+  margin-bottom: 16px;
+  font-family: Arial, sans-serif;
+}
+
+.filters-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 10px;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background-color: #f8fafc;
+}
+
+.filters-panel[hidden] {
+  display: none;
+}
+
+.filters-panel select,
+.filters-panel input {
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.job-card {
+  max-width: 360px;
+  padding: 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  font-family: Arial, sans-serif;
+}
+
+.job-card.is-hidden {
+  display: none;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #dbeafe;
+  color: #1e40af;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+button {
+  padding: 8px 12px;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  background-color: white;
+  color: #1e40af;
+  cursor: pointer;
+}
+
+#hideButton,
+.hide-btn {
+  background-color: #1e40af;
+  color: white;
+}
