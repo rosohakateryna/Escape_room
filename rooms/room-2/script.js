@@ -1,6 +1,6 @@
 const number = 2;
 const next = "../room-3/index.html";
-const answerHash = "013f12404ac0fb387631df1511d3cc83c3b63ca5bee5d7ecd089b49191d3cad9  ";
+const answerHash = "666836430489d9de100f394cbe6c48a64a07b6a6c1d9cd5df29206f95ff96a32";
 
 const form = document.querySelector("#lock");
 const message = document.querySelector("#message");
