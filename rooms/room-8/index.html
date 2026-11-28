@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Квест-кімната: Кабінет Архіваріуса</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="room-wrapper">
+    <header class="room-header">
+      <h1>Кімната 1: Кабінет Архіваріуса</h1>
+      <p class="subtitle">Огляньте кімнату, знайдіть 4-значний код та відкрийте двері.</p>
+    </header>
+
+    <!-- Інтерактивна сцена кімнати -->
+    <section class="room-scene" aria-label="Сцена квест-кімнати">
+      <button type="button" class="hotspot hotspot-painting" data-item="painting">
+        🖼️ Стара картина
+      </button>
+
+      <button type="button" class="hotspot hotspot-desk" data-item="desk">
+        📜 Записка на столі
+      </button>
+
+      <button type="button" class="hotspot hotspot-bookshelf" data-item="bookshelf">
+        📚 Книжкова полиця
+      </button>
+
+      <button type="button" class="hotspot hotspot-door" data-item="door">
+        🚪 Двері з кодовим замком
+      </button>
+    </section>
+
+    <!-- Вікно огляду предметів -->
+    <section class="inspect-panel" aria-live="polite">
+      <h2 id="item-title">Огляд кімнати</h2>
+      <p id="item-description">
+        Натисніть на будь-який об’єкт у кімнаті, щоб дослідити його ближче.
+      </p>
+    </section>
+
+    <!-- Панель вводу коду -->
+    <section class="lock-panel">
+      <label for="code-input" class="lock-label">Введіть код до дверей (4 цифри):</label>
+      <div class="lock-controls">
+        <input
+          type="text"
+          id="code-input"
+          maxlength="4"
+          inputmode="numeric"
+          placeholder="••••"
+          autocomplete="off"
+        />
+        <button type="button" id="submit-code-btn">Перевірити</button>
+      </div>
+
+      <p id="feedback-message" class="feedback" aria-live="polite"></p>
+      <p id="attempts-counter" class="attempts">Невдалих спроб: 0 / 3</p>
+
+      <!-- Підказка, яка з'являється після 3 невдалих спроб -->
+      <div id="hint-box" class="hint-box hidden" role="region" aria-label="Підказка">
+        <strong>💡 Підказка:</strong>
+        <p id="hint-text">
+          Шукайте перші дві цифри в <strong>Книжковій полиці</strong>, а останні дві — у <strong>Записці на столі</strong>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
