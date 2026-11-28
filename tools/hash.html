@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Генератор хешу</title><link rel="stylesheet" href="../shared/base.css"></head>
+<body><main class="room"><h1>Генератор SHA-256</h1>
+<form><label for="key">Відповідь кімнати</label><br><input id="key" required><button class="btn">Створити хеш</button></form>
+<p><output style="overflow-wrap:anywhere"></output></p></main>
+<script>
+document.querySelector("form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const key = document.querySelector("#key").value.trim().toLowerCase();
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key));
+  document.querySelector("output").textContent = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+});
+</script></body></html>

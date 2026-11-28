@@ -1,0 +1,6 @@
+:root { --blue: #234994; font-family: system-ui, sans-serif; color: #182642; background: #eef3fa; }
+body { margin: 0; padding: 24px 16px; }
+.room { max-width: 42rem; margin: auto; padding: clamp(16px, 4vw, 36px); background: white; border-radius: 14px; }
+.room-num { color: var(--blue); font-weight: bold; }
+.btn { display: inline-block; padding: 8px 14px; background: var(--blue); color: white; border: 0; border-radius: 6px; font: inherit; cursor: pointer; }
+input { box-sizing: border-box; max-width: 100%; padding: 8px; font: inherit; }
