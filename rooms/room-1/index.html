@@ -1,12 +1,94 @@
-<!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Архів</title><link rel="stylesheet" href="../../shared/base.css"><link rel="stylesheet" href="style.css"></head>
-<body><main class="room">
-<p class="room-num" id="number"></p><h1>Архів</h1>
-<section id="scene"><p>Розстав папки за абеткою та прочитай цифри на корінцях.</p>
-<ul><li>Схеми — 3</li><li>Карти — 4</li><li>Акти — 1</li><li>Листи — 2</li></ul></section>
-<form id="lock"><label for="answer">Код дверей</label><br>
-<input id="answer" name="answer" required autocomplete="off">
-<button class="btn" type="submit">Перевірити</button></form>
-<p id="message" role="status"></p><p id="hint" hidden>Почни з папки «Акти».</p>
-</main><script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кімната 1 — Кібер-лабораторія</title>
+  <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="r1-container">
+    <div class="r1-header-badge">РІВЕНЬ 01 // ДОСТУП ОБМЕЖЕНО</div>
+    <h1 class="r1-title">Кімната 1: Кібер-лабораторія</h1>
+
+    <!-- Сюжет та 4 ускладнені міні-квести -->
+    <div id="scene" class="r1-scene">
+      <p class="r1-story">
+        Система захисту школи заблокувала вихід у коридор (Кімнату 2). 
+        Щоб зламати 4-бітний замок, розшифруй <strong>4 цифри коду</strong> з різних модулів лабораторії.
+      </p>
+
+      <!-- Квест 1: Прихований текст + проста логіка -->
+      <div class="r1-quest-card">
+        <div class="r1-card-top">
+          <span class="r1-tag">МОДУЛЬ 01</span>
+          <h3>Невидиме чорнило</h3>
+        </div>
+        <p>На столі лежить білий аркуш. Виділи порожнє поле нижче та розв'яжи умову:</p>
+        <p class="r1-hidden-text">Перша цифра дорівнює кількості бітів у 1 байті (8)</p>
+      </div>
+
+      <!-- Квест 2: Атрибут data-cipher у коді сторінки (F12) -->
+      <div class="r1-quest-card">
+        <div class="r1-card-top">
+          <span class="r1-tag">МОДУЛЬ 02</span>
+          <h3>Інспектор коду (DevTools)</h3>
+        </div>
+        <p>Друга цифра захована всередині HTML-атрибута цього блоку. Відкрий код сторінки (F12) або проскануй пам'ять:</p>
+        <div id="r1-q2-box" class="r1-sticker" data-cipher="0100" data-note="Переведи data-cipher з двійкової системи в десяткову">
+          📟 Блок пам'яті #02 (натисни для дампу пам'яті)
+        </div>
+        <p id="r1-q2-output" class="r1-output"></p>
+      </div>
+
+      <!-- Квест 3: Шифр Цезаря -->
+      <div class="r1-quest-card">
+        <div class="r1-card-top">
+          <span class="r1-tag">МОДУЛЬ 03</span>
+          <h3>Шифр Цезаря</h3>
+        </div>
+        <p>Кожну літеру зсунули на <strong>+2 позиції вперед</strong> по українській абетці. Розшифруй слово та візьми <strong>кількість голосних</strong> у ньому:</p>
+        <div class="r1-cipher-box">
+          <code>Й З Г Т В</code>
+        </div>
+      </div>
+
+      <!-- Квест 4: Консоль розробника + виклик функції з параметром -->
+      <div class="r1-quest-card">
+        <div class="r1-card-top">
+          <span class="r1-tag">МОДУЛЬ 04</span>
+          <h3>Термінал адміністратора</h3>
+        </div>
+        <p>Відкрий консоль (F12 → Console) і виклич функцію <code>unlockModule(2026)</code> або натисни кнопку діагностики:</p>
+        <button type="button" id="r1-q4-btn" class="r1-btn-scan">⚡ Запустити unlockModule(2026)</button>
+        <p id="r1-q4-output" class="r1-output"></p>
+      </div>
+    </div>
+
+    <!-- Панель введення коду -->
+    <div class="r1-panel">
+      <label for="answer-input" class="r1-label">ВВЕДІТЬ 4-ЗНАЧНИЙ КОД ДОСТУПУ:</label>
+      <div class="r1-answer-box">
+        <input type="text" id="answer-input" placeholder="_ _ _ _" maxlength="4" inputmode="numeric" autocomplete="off">
+        <button type="button" id="submit-btn">Відкрити двері</button>
+      </div>
+      <p id="feedback" class="r1-feedback"></p>
+    </div>
+
+    <!-- Підказка після 3 помилок -->
+    <div id="hint" class="r1-hint" style="display: none;">
+      💡 <strong>Підказка після 3 помилок:</strong>
+      <ul>
+        <li><strong>Цифра 1:</strong> виділи білий прямокутник — у 1 байті <strong>8</strong> бітів.</li>
+        <li><strong>Цифра 2:</strong> двійкове <code>0100</code> у десятковій системі = <strong>4</strong>.</li>
+        <li><strong>Цифра 3:</strong> зсуваємо <code>Й З Г Т В</code> на 2 літери назад → виходить слово <strong>ЗЕБРА</strong> (2 голосні: Е, А → цифра <strong>2</strong>).</li>
+        <li><strong>Цифра 4:</strong> натисни кнопку термінала — функція поверне цифру <strong>6</strong>.</li>
+      </ul>
+    </div>
+  </main>
+
+  <script src="../../shared/script.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
