@@ -1,4 +1,3 @@
-
 const SECRET_CODE = "7429";
 const MAX_FAILED_ATTEMPTS = 3;
 
@@ -37,7 +36,6 @@ const feedbackEl = document.getElementById("feedback-message");
 const attemptsCounterEl = document.getElementById("attempts-counter");
 const hintBoxEl = document.getElementById("hint-box");
 
-// Обробка натискання на предмети в кімнаті
 hotspotButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const itemKey = button.dataset.item;
@@ -50,7 +48,6 @@ hotspotButtons.forEach((button) => {
   });
 });
 
-// Перевірка введеного коду
 function checkCode() {
   if (isRoomSolved) return;
 
@@ -72,7 +69,6 @@ function checkCode() {
     return;
   }
 
-  // Якщо код неправильний
   failedAttempts += 1;
   attemptsCounterEl.textContent = `Невдалих спроб: ${failedAttempts} / ${MAX_FAILED_ATTEMPTS}`;
   setFeedback("Невірний код. Спробуйте ще раз.", "error");
@@ -97,7 +93,6 @@ codeInputEl.addEventListener("keydown", (event) => {
   }
 });
 
-// Дозволяємо вводити лише цифри
 codeInputEl.addEventListener("input", () => {
   codeInputEl.value = codeInputEl.value.replace(/\D/g, "");
 });
