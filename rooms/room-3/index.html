@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кімната 3 — Забутий термінал</title>
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="room">
+    <p class="room-num" id="number"></p>
+    <h1>Забутий термінал</h1>
+    <section id="scene">
+      <p>Ви опинилися в зачиненій серверній кімнаті. Важкі магнітні двері клацнули за спиною, а на головному моніторі засвітився запит пароля. Поруч із клавіатурою ви знайшли стікер, який залишив попередній інженер:</p>
+      <div class="note">
+        <p><strong>«Пароль від виходу складається з 4 цифр:</strong></p>
+        <ol>
+          <li>Перша цифра — кількість бітів в одному байті.</li>
+          <li>Друга цифра — рівно половина від першої цифри.</li>
+          <li>Третя цифра — скільки кутів у двох трикутників разом.</li>
+          <li>Четверта цифра — різниця між третьою та другою цифрою».</li>
+        </ol>
+      </div>
+    </section>
+    <form id="lock">
+      <label for="answer">Код дверей</label><br>
+      <input id="answer" name="answer" required autocomplete="off">
+      <button class="btn" type="submit">Перевірити</button>
+    </form>
+    <p id="message" role="status"></p>
+    <p id="hint" hidden>Підказка: згадай інформатику — в 1 байті 8 біт. Далі рахуй по порядку: 8, половина від 8, сума кутів двох трикутників, і відніми другу цифру від третьої.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
