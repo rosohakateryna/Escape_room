@@ -1,6 +1,11 @@
 const number = 4;
-const next = "../room-5/index.html"; // или "../finale/index.html"
-const answerHash = "ВСТАВТЕ_СЮДИ_РЕАЛЬНИЙ_ХЕШ_ДЛЯ_МЕТР";
+const next = "../room-5/index.html";
+
+// SHA-256 для "МЕТР" та "метр"
+const validHashes = new Set([
+  "94c19991248511819318389cf64759f87c9f23bb1d84e9020f02267b604e0580", // МЕТР
+  "8e4c51e5b21922592c81c7417597461d0db91a3875645cb657331727b9a2417b"  // метр
+]);
 
 const form = document.getElementById("answer-form");
 const input = document.getElementById("answer-input");
@@ -10,33 +15,28 @@ const hint = document.getElementById("hint");
 let wrongAttempts = 0;
 
 async function sha256Hex(text) {
-  const normalized = text.trim().toUpperCase();
-  const data = new TextEncoder().encode(normalized);
+  const data = new TextEncoder().encode(text);
   const hashBuffer = await crypto.subtle.digest("SHA-256", data);
   return Array.from(new Uint8Array(hashBuffer))
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("");
 }
 
-if (form && input) {
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const value = input.value.trim();
+  const hash = await sha256Hex(value);
 
-    const enteredHash = await sha256Hex(input.value);
+  if (validHashes.has(hash)) {
+    message.textContent = "Код вірний! Переходимо далі...";
+    window.location.href = next;
+    return;
+  }
 
-    if (enteredHash === answerHash) {
-      if (message) {
-        message.textContent = "Код вірний! Переходимо далі...";
-      }
-      window.location.href = next;
-    } else {
-      wrongAttempts += 1;
-      if (message) {
-        message.textContent = `Неправильний код. Спроба ${wrongAttempts} з 3 до підказки.`;
-      }
-      if (wrongAttempts >= 3 && hint) {
-        hint.hidden = false;
-      }
-    }
-  });
-}
+  wrongAttempts += 1;
+  message.textContent = `Невірний код. Помилок: ${wrongAttempts} з 3.`;
+
+  if (wrongAttempts >= 3 && hint) {
+    hint.hidden = false;
+  }
+});
