@@ -1,7 +1,16 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Escape room класу</title>
-<link rel="stylesheet" href="shared/base.css">
+<style>
+:root{--blue:#1f3a5f;--sign:#f2b705;--paper:#eef2f6;--ink:#14202e;--red:#c8372d;--ok:#1d7a4d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 "Trebuchet MS",Verdana,sans-serif}
+.room{max-width:640px;margin:0 auto;padding:24px 18px 48px}
+.room-num{display:inline-block;margin:0 0 8px;padding:2px 12px;background:var(--sign);font-weight:bold;border-radius:3px}
+h1{margin:0 0 16px;color:var(--blue);font-size:2rem;line-height:1.2}
+button,.btn{padding:10px 18px;font:inherit;font-weight:bold;color:#fff;background:var(--blue);border:0;border-radius:4px;text-decoration:none;cursor:pointer;display:inline-block}
+button:focus-visible,.btn:focus-visible,#answer:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
+</style>
 </head>
 <body><main class="room">
 <p class="room-num">Escape room класу</p>
