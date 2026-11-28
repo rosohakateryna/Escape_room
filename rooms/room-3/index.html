@@ -3,34 +3,121 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Кімната 3 — Забутий термінал</title>
+  <title>Кімната 3 — Аварійний термінал ОМЕГА-3</title>
   <link rel="stylesheet" href="../../shared/base.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="room">
-    <p class="room-num" id="number"></p>
-    <h1>Забутий термінал</h1>
+    <div class="terminal-topbar">
+      <span class="status-badge"><span class="pulse-dot"></span> ТРИВОГА: БЛОКУВАННЯ</span>
+      <p class="room-num" id="number"></p>
+    </div>
+
+    <h1>Аварійний термінал «ОМЕГА-3»</h1>
+
     <section id="scene">
-      <p>Ви опинилися в зачиненій серверній кімнаті. Важкі магнітні двері клацнули за спиною, а на головному моніторі засвітився запит пароля. Поруч із клавіатурою ви знайшли стікер, який залишив попередній інженер:</p>
-      <div class="note">
-        <p><strong>«Пароль від виходу складається з 4 цифр:</strong></p>
+      <p class="intro-text">
+        Важкі гермодвері за спиною зачинилися, увімкнулося червоне аварійне освітлення. На головному екрані блимає повідомлення: <strong>«Критичний перегрів ядра. Вихід заблоковано»</strong>.
+      </p>
+
+      <div class="engineer-memo">
+        <div class="memo-title">📎 Записка головного інженера на корпусі монітора:</div>
+        <p>«Якщо система заблокує шлюз, введи <strong>4-значний код скидання</strong>. Перевір усі три вкладки діагностики нижче та збери цифри по порядку:</p>
         <ol>
-          <li>Перша цифра — кількість бітів в одному байті.</li>
-          <li>Друга цифра — рівно половина від першої цифри.</li>
-          <li>Третя цифра — скільки кутів у двох трикутників разом.</li>
-          <li>Четверта цифра — різниця між третьою та другою цифрою».</li>
+          <li><strong>1-ша цифра:</strong> номер сервера, температура якого перевищила критичні <strong>90°C</strong>.</li>
+          <li><strong>2-га цифра:</strong> кількість справних (зелених) блоків живлення на схемі батарей.</li>
+          <li><strong>3-тя цифра:</strong> остання цифра року ініціалізації головного ядра.</li>
+          <li><strong>4-та цифра:</strong> різниця між кількістю активних портів та заблокованих шлюзів».</li>
         </ol>
       </div>
+
+      <div class="terminal-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-servers">[01] Журнал серверів</button>
+        <button type="button" class="tab-btn" data-tab="tab-power">[02] Живлення та порти</button>
+        <button type="button" class="tab-btn" data-tab="tab-core">[03] Паспорт ядра</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-servers">
+        <table class="diag-table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Вузол</th>
+              <th>Навантаження</th>
+              <th>Температура</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>ALPHA-01</td>
+              <td>42%</td>
+              <td class="ok">64°C</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>BETA-02</td>
+              <td>67%</td>
+              <td class="warn">79°C</td>
+            </tr>
+            <tr class="critical-row">
+              <td><strong>3</strong></td>
+              <td><strong>GAMMA-03</strong></td>
+              <td><strong>99%</strong></td>
+              <td class="crit"><strong>96°C [!]</strong></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>DELTA-04</td>
+              <td>58%</td>
+              <td class="warn">83°C</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tab-panel" id="tab-power">
+        <p class="panel-subtitle">Стан резервних батарей сектору:</p>
+        <div class="battery-grid">
+          <div class="batt online">BAT-1<br><span>OK</span></div>
+          <div class="batt offline">BAT-2<br><span>ERR</span></div>
+          <div class="batt online">BAT-3<br><span>OK</span></div>
+          <div class="batt online">BAT-4<br><span>OK</span></div>
+          <div class="batt offline">BAT-5<br><span>ERR</span></div>
+          <div class="batt online">BAT-6<br><span>OK</span></div>
+        </div>
+        <div class="ports-box">
+          <div>Активні порти передачі даних: <strong>9</strong></div>
+          <div>Заблоковані шлюзи безпеки: <strong>4</strong></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-core">
+        <ul class="core-specs">
+          <li><span>Архітектура системи:</span> <strong>NEURAL-CORE v4.2</strong></li>
+          <li><span>Дата ініціалізації ядра:</span> <strong>14.09.2018</strong></li>
+          <li><span>Протокол евакуації:</span> <strong>DIRECT_FINALE</strong></li>
+          <li><span>Статус шифрування:</span> <strong>SHA-256 ACTIVE</strong></li>
+        </ul>
+      </div>
     </section>
+
     <form id="lock">
-      <label for="answer">Код дверей</label><br>
-      <input id="answer" name="answer" required autocomplete="off">
-      <button class="btn" type="submit">Перевірити</button>
+      <div class="lock-header">
+        <label for="answer">ВВЕДІТЬ КОД АВАРІЙНОГО СКИДАННЯ</label>
+        <span id="attempts-info">Спроб до підказки: 3</span>
+      </div>
+      <input id="answer" name="answer" maxlength="10" placeholder="• • • •" required autocomplete="off">
+      <button class="btn" type="submit">РОЗБЛОКУВАТИ ШЛЮЗ</button>
     </form>
+
     <p id="message" role="status"></p>
-    <p id="hint" hidden>Підказка: згадай інформатику — в 1 байті 8 біт. Далі рахуй по порядку: 8, половина від 8, сума кутів двох трикутників, і відніми другу цифру від третьої.</p>
+    <p id="hint" hidden>
+      <strong>Підказка системи:</strong> у вкладці [01] критичну температуру 96°C має сервер №<strong>3</strong>. У вкладці [02] зелених батарей <strong>4</strong>, а різниця портів і шлюзів 9 − 4 = <strong>5</strong>. У вкладці [03] рік запуску 201<strong>8</strong>. Збери цифри по порядку!
+    </p>
   </main>
+
   <script src="script.js"></script>
 </body>
 </html>
