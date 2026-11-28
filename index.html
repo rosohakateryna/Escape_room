@@ -7,13 +7,13 @@
   <style>
     :root {
       --blue: #1f3a5f;
-      --sign: #f2b705;
-      --paper: #0b1120;
-      --card: #131c31;
-      --ink: #f1f5f9;
-      --muted: #94a3b8;
-      --red: #c8372d;
-      --ok: #1d7a4d;
+      --sign: #b91c1c;
+      --blood: #7f1d1d;
+      --blood-bright: #dc2626;
+      --paper: #090304;
+      --card: #140709;
+      --ink: #f8fafc;
+      --muted: #cbd5e1;
     }
 
     * {
@@ -27,7 +27,11 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at top, #1e293b 0%, var(--paper) 75%);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(185, 28, 28, 0.35) 0%, transparent 38%),
+        radial-gradient(circle at 82% 78%, rgba(127, 29, 29, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(153, 27, 27, 0.18) 0%, #050102 85%);
       color: var(--ink);
       font: 18px/1.6 "Trebuchet MS", Verdana, sans-serif;
     }
@@ -35,23 +39,34 @@
     .room {
       width: 100%;
       max-width: 640px;
-      padding: 40px 32px;
-      background: var(--card);
-      border: 1px solid rgba(242, 183, 5, 0.25);
-      border-top: 5px solid var(--sign);
+      padding: 44px 32px 36px;
+      background: linear-gradient(180deg, #1b080a 0%, var(--card) 100%);
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      border-top: 6px solid var(--blood-bright);
       border-radius: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(31, 58, 95, 0.35);
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.85),
+        0 0 35px rgba(185, 28, 28, 0.25),
+        inset 0 12px 24px rgba(185, 28, 28, 0.2);
       position: relative;
       overflow: hidden;
     }
 
+    /* Декоративні багряні патьоки зверху картки */
     .room::before {
-      content: "🔒";
+      content: "";
       position: absolute;
-      top: 18px;
-      right: 24px;
-      font-size: 2.2rem;
-      opacity: 0.15;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 28px;
+      background:
+        radial-gradient(circle at 12% 0, var(--blood-bright) 14px, transparent 15px),
+        radial-gradient(circle at 28% 0, var(--sign) 22px, transparent 23px),
+        radial-gradient(circle at 55% 0, var(--blood-bright) 16px, transparent 17px),
+        radial-gradient(circle at 76% 0, var(--sign) 24px, transparent 25px),
+        radial-gradient(circle at 91% 0, var(--blood-bright) 12px, transparent 13px);
+      opacity: 0.85;
       pointer-events: none;
     }
 
@@ -60,13 +75,13 @@
       margin: 0 0 16px;
       padding: 5px 14px;
       background: var(--sign);
-      color: #14202e;
+      color: #ffffff;
       font-size: 0.9rem;
       font-weight: bold;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
       border-radius: 6px;
-      box-shadow: 0 4px 12px rgba(242, 183, 5, 0.3);
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.45);
     }
 
     h1 {
@@ -74,7 +89,7 @@
       color: #ffffff;
       font-size: 2.2rem;
       line-height: 1.2;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      text-shadow: 0 2px 14px rgba(220, 38, 38, 0.55);
     }
 
     p {
@@ -87,58 +102,18 @@
       padding: 14px 28px;
       font: inherit;
       font-weight: bold;
-      color: #14202e;
-      background: linear-gradient(135deg, #f2b705 0%, #fbbf24 100%);
-      border: 0;
+      color: #ffffff;
+      background: linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%);
+      border: 1px solid rgba(248, 113, 113, 0.4);
       border-radius: 8px;
       text-decoration: none;
       cursor: pointer;
       display: inline-block;
-      box-shadow: 0 6px 20px rgba(242, 183, 5, 0.35);
+      box-shadow: 0 6px 22px rgba(220, 38, 38, 0.45);
       transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
     button:hover,
     .btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(242, 183, 5, 0.5);
-      filter: brightness(1.05);
-    }
-
-    button:active,
-    .btn:active {
-      transform: translateY(0);
-    }
-
-    button:focus-visible,
-    .btn:focus-visible,
-    #answer:focus-visible {
-      outline: 3px solid #ffffff;
-      outline-offset: 3px;
-    }
-
-    @media (max-width: 480px) {
-      .room {
-        padding: 28px 20px;
-      }
-
-      h1 {
-        font-size: 1.75rem;
-      }
-
-      .btn {
-        width: 100%;
-        text-align: center;
-      }
-    }
-  </style>
-</head>
-<body>
-  <main class="room">
-    <p class="room-num">Escape room класу</p>
-    <h1>Вибратися можна тільки разом</h1>
-    <p>Кожна кімната створена окремою групою. Розгадай загадку, отримай код, відчини двері й іди далі.</p>
-    <a class="btn" href="rooms/room-1/index.html">Почати квест</a>
-  </main>
-</body>
-</html>
+      box-shadow: 0 10px 28px rgba(220, 38
