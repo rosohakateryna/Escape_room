@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>escape room 7</title>
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="room">
+    <p class="room-num" id="number"></p>
+    <h1>escape room номер 7</h1>
+    
+    <section id="scene">
+      <p>Знайди код серед кольорів (наведи курсор, щоб побачити цифру):</p>
+      
+      <!-- Сетка с цветными блоками -->
+      <div class="color-grid">
+        <div class="box red"><span>8</span></div>
+        <div class="box blue"><span>4</span></div>
+        <div class="box green"><span>5</span></div>
+        <div class="box yellow"><span>0</span></div>
+        <div class="box purple"><span>9</span></div>
+        <div class="box orange"><span>7</span></div>
+        <div class="box pink"><span>1</span></div>
+        <div class="box cyan"><span>6</span></div>
+      </div>
+
+      <!-- Подсказка порядка (код 1234, как в оригинале: Синий-Желтый-Зеленый-Красный) -->
+      <ul>
+        <li>1 синій</li>
+        <li>2 рожевий</li>
+        <li>3 червоний</li>
+        <li>4 фіолетовий</li>
+      </ul>
+    </section>
+
+    <form id="lock">
+      <label for="answer">Код дверей</label><br>
+      <input id="answer" name="answer" required autocomplete="off">
+      <button class="btn" type="submit">Перевірити</button>
+    </form>
+    
+    <p id="message" role="status"></p>
+    <p id="hint" hidden>Почни з синього блоку.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
