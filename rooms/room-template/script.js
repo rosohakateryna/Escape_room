@@ -1,23 +1,35 @@
-const number = 0;
-const next = "../finale/index.html";
-const answerHash = "e81d47bc1914daacdfe3670959ae7f749fd47976471fc68ed00041f6150c80b6";
+const number = 4;
+const next = "../room-5/index.html";
+const answerHash = "METR";
 
-const form = document.querySelector("#lock");
-const message = document.querySelector("#message");
-let mistakes = 0;
-document.querySelector("#number").textContent = "Кімната " + number;
+const form = document.getElementById("answer-form");
+const input = document.getElementById("answer-input");
+const message = document.getElementById("message");
+const hint = document.getElementById("hint");
 
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const answer = form.elements.answer.value.trim().toLowerCase();
-  const bytes = new TextEncoder().encode(answer);
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
-  const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
-  if (hash === answerHash) {
-    window.location.href = next;
-    return;
-  }
-  message.textContent = "Код не підійшов. Спробуй ще раз.";
-  mistakes += 1;
-  if (mistakes >= 3) document.querySelector("#hint").hidden = false;
-});
+let wrongAttempts = 0;
+
+if (form && input) {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const userAnswer = input.value.trim().toUpperCase();
+
+    if (userAnswer === answerHash) {
+      if (message) {
+        message.textContent = "Код вірний! Переходимо далі...";
+      }
+      window.location.assign(next);
+      return;
+    }
+
+    wrongAttempts += 1;
+    if (message) {
+      message.textContent = `Невірний код. Спроба ${wrongAttempts} з 3.`;
+    }
+
+    if (wrongAttempts >= 3 && hint) {
+      hint.hidden = false;
+    }
+  });
+}
