@@ -8,7 +8,57 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="room">
+  <!-- Слой трещин экрана (как терминал в CS2) -->
+  <svg id="crack-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <filter id="glass-glow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="1" dy="1" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.85"/>
+        <feDropShadow dx="-0.5" dy="-0.5" stdDeviation="1" flood-color="#38bdf8" flood-opacity="0.45"/>
+      </filter>
+    </defs>
+
+    <!-- 1-я ошибка: первый удар по стеклу -->
+    <g id="crack-1" class="crack-group" filter="url(#glass-glow)">
+      <polygon points="712,676 726,672 731,685 718,691 709,684" class="crack-core"/>
+      <path d="M 720 680 L 665 632 L 615 648 L 545 585 L 495 598" class="crack-main"/>
+      <path d="M 720 680 L 788 612 L 848 624 L 928 545 L 1000 525" class="crack-main"/>
+      <path d="M 720 680 L 752 758 L 714 838 L 742 935" class="crack-main"/>
+      <path d="M 720 680 L 642 722 L 575 712 L 515 768" class="crack-main"/>
+      <path d="M 665 632 L 735 615 L 788 612 L 772 695 L 752 758 L 675 745 L 642 722 Z" class="crack-web"/>
+      <path d="M 615 648 L 622 692 L 575 712" class="crack-thin"/>
+    </g>
+
+    <!-- 2-я ошибка: второй удар и расползание трещин -->
+    <g id="crack-2" class="crack-group" filter="url(#glass-glow)">
+      <polygon points="252,304 268,301 273,316 258,322 248,313" class="crack-core"/>
+      <path d="M 260 310 L 182 242 L 112 262 L 0 182" class="crack-main"/>
+      <path d="M 260 310 L 342 222 L 422 246 L 512 152 L 565 0" class="crack-main"/>
+      <path d="M 260 310 L 212 412 L 252 492 L 192 582" class="crack-main"/>
+      <path d="M 260 310 L 362 362 L 452 342 L 542 422" class="crack-main"/>
+      <path d="M 495 598 L 412 532 L 332 552 L 252 492" class="crack-main"/>
+      <path d="M 182 242 L 275 215 L 342 222 L 362 362 L 285 418 L 212 412 Z" class="crack-web"/>
+      <path d="M 422 246 L 435 305 L 452 342" class="crack-thin"/>
+      <path d="M 848 624 L 832 695 L 752 758" class="crack-thin"/>
+    </g>
+
+    <!-- 3-я ошибка: критическое разрушение экрана -->
+    <g id="crack-3" class="crack-group" filter="url(#glass-glow)">
+      <path d="M 542 422 L 632 332 L 742 352 L 862 232 L 1000 192" class="crack-main"/>
+      <path d="M 192 582 L 122 672 L 142 762 L 42 882 L 0 942" class="crack-main"/>
+      <path d="M 515 768 L 432 852 L 462 932 L 392 1000" class="crack-main"/>
+      <path d="M 848 624 L 892 712 L 962 742 L 1000 812" class="crack-main"/>
+      <path d="M 342 222 L 312 122 L 362 52 L 332 0" class="crack-main"/>
+      <path d="M 112 262 L 92 365 L 45 435 L 0 475" class="crack-main"/>
+      <path d="M 545 585 L 632 332" class="crack-thin"/>
+      <path d="M 412 532 L 432 852" class="crack-thin"/>
+      <path d="M 742 352 L 788 612" class="crack-thin"/>
+      <path d="M 122 672 L 252 492" class="crack-thin"/>
+      <path d="M 742 935 L 825 965 L 892 712" class="crack-thin"/>
+      <path d="M 512 152 L 645 142 L 742 352" class="crack-thin"/>
+    </g>
+  </svg>
+
+  <main class="room" id="terminal-box">
     <div class="terminal-topbar">
       <span class="status-badge"><span class="pulse-dot"></span> ТРИВОГА: БЛОКУВАННЯ</span>
       <p class="room-num" id="number"></p>
@@ -18,12 +68,12 @@
 
     <section id="scene">
       <p class="intro-text">
-        Важкі гермодвері за спиною зачинилися, увімкнулося червоне аварійне освітлення. На головному екрані блимає повідомлення: <strong>«Критичний перегрів ядра. Вихід заблоковано»</strong>.
+        Важкі гермодвері за спиною зачинилися, увімкнулося червоне аварійне освітлення. На головному екрані блимає повідомлення: <strong>«Критичний перегрів ядра. Перехід у сектор 4 заблоковано»</strong>.
       </p>
 
       <div class="engineer-memo">
         <div class="memo-title">📎 Записка головного інженера на корпусі монітора:</div>
-        <p>«Якщо система заблокує шлюз, введи <strong>4-значний код скидання</strong>. Перевір усі три вкладки діагностики нижче та збери цифри по порядку:</p>
+        <p>«Якщо система заблокує шлюз, введи <strong>4-значний код скидання</strong>. Увага: захисне скло термінала тріскається при помилках! Перевір усі три вкладки діагностики нижче та збери цифри по порядку:</p>
         <ol>
           <li><strong>1-ша цифра:</strong> номер сервера, температура якого перевищила критичні <strong>90°C</strong>.</li>
           <li><strong>2-га цифра:</strong> кількість справних (зелених) блоків живлення на схемі батарей.</li>
@@ -97,7 +147,7 @@
         <ul class="core-specs">
           <li><span>Архітектура системи:</span> <strong>NEURAL-CORE v4.2</strong></li>
           <li><span>Дата ініціалізації ядра:</span> <strong>14.09.2018</strong></li>
-          <li><span>Протокол евакуації:</span> <strong>DIRECT_FINALE</strong></li>
+          <li><span>Наступний шлюз:</span> <strong>SECTOR_04_TRANSIT</strong></li>
           <li><span>Статус шифрування:</span> <strong>SHA-256 ACTIVE</strong></li>
         </ul>
       </div>
