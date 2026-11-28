@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Первая подсказка прямо в заголовке вкладки браузера! -->
+    <title>Тайна звёзд | Первая цифра: 4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="room-container">
+        <header>
+            <div class="badge">КОМНАТА №1</div>
+            <h1>Заброшенная обсерватория</h1>
+            <p class="story">
+                Тяжёлая дубовая дверь захлопнулась за вашей спиной. На кодовом замке горит красный индикатор. 
+                Старый астроном явно не хотел, чтобы его записи попали в чужие руки, но оставил подсказки для своих учеников.
+            </p>
+        </header>
+
+        <!-- Три интерактивных предмета -->
+        <div class="interactive-objects">
+            <button class="item-btn" id="btn-telescope">🔭 Старый телескоп</button>
+            <button class="item-btn" id="btn-journal">📖 Журнал наблюдений</button>
+            <button class="item-btn" id="btn-map">🌌 Карта созвездий</button>
+        </div>
+
+        <!-- Окно вывода информации о предмете -->
+        <div id="inspection-box" class="hidden">
+            <p id="inspection-text"></p>
+        </div>
+
+        <!-- Секретная записка, написанная "невидимыми" чернилами (цвет текста совпадает с фоном, видно при выделении мышкой) -->
+        <p class="invisible-ink">Четвёртая цифра кода скрыта от глаз: 5</p>
+
+        <!-- Панель кодового замка -->
+        <div class="lock-panel">
+            <label for="password-input">Введите 4-значный код от двери:</label>
+            <div class="input-group">
+                <input type="text" id="password-input" maxlength="4" placeholder="••••" autocomplete="off">
+                <button id="submit-btn">Открыть</button>
+            </div>
+            <p id="message" class="status-msg"></p>
+        </div>
+
+        <!-- Подсказка (появится автоматически после 3 ошибок) -->
+        <div id="hint-box" class="hidden">
+            <h3>💡 Подсказка старого астронома:</h3>
+            <p>
+                Не торопись нажимать кнопки наугад! Внимательно прочти записи в <strong>Журнале</strong>, 
+                посмотри на самую <strong>верхнюю вкладку браузера</strong>, а чтобы прочесть невидимые чернила — 
+                попробуй <strong>выделить мышкой пустое место</strong> над замком (или нажми Ctrl+A).
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
