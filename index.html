@@ -8,12 +8,11 @@
     :root {
       --blue: #1f3a5f;
       --sign: #f2b705;
-      --paper: #0b1120;
-      --card: #131c31;
-      --ink: #f1f5f9;
-      --muted: #94a3b8;
-      --red: #c8372d;
-      --ok: #1d7a4d;
+      --paper: #0f172a;
+      --card: rgba(30, 41, 59, 0.88);
+      --ink: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
     }
 
     * {
@@ -27,9 +26,58 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at top, #1e293b 0%, var(--paper) 75%);
+      background: radial-gradient(circle at 20% 20%, #1e3a8a 0%, var(--paper) 60%, #090d16 100%);
       color: var(--ink);
       font: 18px/1.6 "Trebuchet MS", Verdana, sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Контейнер для літаючих загадок на фоні */
+    .bg-riddles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-riddles span {
+      position: absolute;
+      bottom: -80px;
+      color: rgba(242, 183, 5, 0.14);
+      font-family: monospace;
+      font-weight: bold;
+      user-select: none;
+      animation: floatUp linear infinite;
+    }
+
+    .bg-riddles span:nth-child(1)  { left: 6%;  font-size: 2.2rem; animation-duration: 14s; animation-delay: 0s; }
+    .bg-riddles span:nth-child(2)  { left: 16%; font-size: 1.4rem; animation-duration: 19s; animation-delay: 2s; color: rgba(56, 189, 248, 0.16); }
+    .bg-riddles span:nth-child(3)  { left: 27%; font-size: 2.6rem; animation-duration: 16s; animation-delay: 5s; }
+    .bg-riddles span:nth-child(4)  { left: 38%; font-size: 1.5rem; animation-duration: 21s; animation-delay: 1s; color: rgba(56, 189, 248, 0.15); }
+    .bg-riddles span:nth-child(5)  { left: 50%; font-size: 2.1rem; animation-duration: 15s; animation-delay: 7s; }
+    .bg-riddles span:nth-child(6)  { left: 62%; font-size: 1.7rem; animation-duration: 18s; animation-delay: 3s; color: rgba(56, 189, 248, 0.16); }
+    .bg-riddles span:nth-child(7)  { left: 73%; font-size: 2.4rem; animation-duration: 17s; animation-delay: 6s; }
+    .bg-riddles span:nth-child(8)  { left: 84%; font-size: 1.3rem; animation-duration: 20s; animation-delay: 4s; color: rgba(56, 189, 248, 0.15); }
+    .bg-riddles span:nth-child(9)  { left: 92%; font-size: 2rem;   animation-duration: 13s; animation-delay: 8s; }
+    .bg-riddles span:nth-child(10) { left: 44%; font-size: 1.2rem; animation-duration: 22s; animation-delay: 10s; }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+      }
     }
 
     .room {
@@ -37,22 +85,13 @@
       max-width: 640px;
       padding: 40px 32px;
       background: var(--card);
-      border: 1px solid rgba(242, 183, 5, 0.25);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       border-top: 5px solid var(--sign);
       border-radius: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(31, 58, 95, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 30px rgba(56, 189, 248, 0.12);
       position: relative;
-      overflow: hidden;
-    }
-
-    .room::before {
-      content: "🔒";
-      position: absolute;
-      top: 18px;
-      right: 24px;
-      font-size: 2.2rem;
-      opacity: 0.15;
-      pointer-events: none;
+      z-index: 1;
     }
 
     .room-num {
@@ -63,7 +102,7 @@
       color: #14202e;
       font-size: 0.9rem;
       font-weight: bold;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
       border-radius: 6px;
       box-shadow: 0 4px 12px rgba(242, 183, 5, 0.3);
@@ -74,7 +113,6 @@
       color: #ffffff;
       font-size: 2.2rem;
       line-height: 1.2;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
     }
 
     p {
@@ -134,6 +172,19 @@
   </style>
 </head>
 <body>
+  <div class="bg-riddles" aria-hidden="true">
+    <span>?</span>
+    <span>0101</span>
+    <span>🔑</span>
+    <span>{ }</span>
+    <span>🧩</span>
+    <span>🔒</span>
+    <span>?</span>
+    <span>#CODE</span>
+    <span>⚙️</span>
+    <span>1024</span>
+  </div>
+
   <main class="room">
     <p class="room-num">Escape room класу</p>
     <h1>Вибратися можна тільки разом</h1>
