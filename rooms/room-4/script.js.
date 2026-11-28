@@ -1,5 +1,6 @@
 const number = 4;
 const next = "../room-5/index.html";
+const answerHash = "METR";
 
 const form = document.getElementById("answer-form");
 const input = document.getElementById("answer-input");
@@ -8,36 +9,23 @@ const hint = document.getElementById("hint");
 
 let wrongAttempts = 0;
 
-async function sha256Hex(text) {
-  const data = new TextEncoder().encode(text);
-  const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-  return Array.from(new Uint8Array(hashBuffer))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
-}
-
-// Хеш обчислюється автоматично для "МЕТР"
-const targetHashPromise = sha256Hex("МЕТР");
-
 if (form && input) {
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const cleaned = input.value.trim().toUpperCase();
-    const userHash = await sha256Hex(cleaned);
-    const targetHash = await targetHashPromise;
+    const userAnswer = input.value.trim().toUpperCase();
 
-    if (userHash === targetHash) {
+    if (userAnswer === answerHash) {
       if (message) {
-        message.textContent = "Код вірний! Переходимо до кімнати 5...";
+        message.textContent = "Код вірний! Переходимо далі...";
       }
-      window.location.href = next;
+      window.location.assign(next);
       return;
     }
 
     wrongAttempts += 1;
     if (message) {
-      message.textContent = `Невірний код. Помилок: ${wrongAttempts} з 3.`;
+      message.textContent = `Невірний код. Спроба ${wrongAttempts} з 3.`;
     }
 
     if (wrongAttempts >= 3 && hint) {
