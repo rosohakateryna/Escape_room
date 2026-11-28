@@ -1,6 +1,6 @@
 const number = 4;
 const next = "../room-5/index.html";
-const answerHash = "METR";
+const validAnswers = new Set(["МЕТР", "METR"]);
 
 const form = document.getElementById("answer-form");
 const input = document.getElementById("answer-input");
@@ -9,27 +9,21 @@ const hint = document.getElementById("hint");
 
 let wrongAttempts = 0;
 
-if (form && input) {
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
 
-    const userAnswer = input.value.trim().toUpperCase();
+  const answer = input.value.trim().toUpperCase();
 
-    if (userAnswer === answerHash) {
-      if (message) {
-        message.textContent = "Код вірний! Переходимо далі...";
-      }
-      window.location.assign(next);
-      return;
-    }
+  if (validAnswers.has(answer)) {
+    message.textContent = "Код вірний! Переходимо до кімнати 5...";
+    window.location.href = next;
+    return;
+  }
 
-    wrongAttempts += 1;
-    if (message) {
-      message.textContent = `Невірний код. Спроба ${wrongAttempts} з 3.`;
-    }
+  wrongAttempts += 1;
+  message.textContent = `Невірний код. Спроба ${wrongAttempts} з 3.`;
 
-    if (wrongAttempts >= 3 && hint) {
-      hint.hidden = false;
-    }
-  });
-}
+  if (wrongAttempts >= 3 && hint) {
+    hint.hidden = false;
+  }
+});
