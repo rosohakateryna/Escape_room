@@ -1,5 +1,4 @@
-style.css
-{
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -13,7 +12,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 24px;
+  padding: 16px;
 }
 
 .room-wrapper {
@@ -31,36 +30,37 @@ body {
 }
 
 .room-header h1 {
-  font-size: 1.65rem;
+  font-size: clamp(1.3rem, 2.5vw, 1.65rem);
   margin-bottom: 6px;
 }
 
 .subtitle {
   color: #94a3b8;
-  font-size: 0.95rem;
+  font-size: clamp(0.88rem, 1.5vw, 0.98rem);
 }
 
-/* Сцена кімнати */
+/* Сцена для ноутбука / ПК */
 .room-scene {
   position: relative;
-  height: 280px;
+  min-height: 280px;
   border-radius: 12px;
   background:
     radial-gradient(circle at 50% 20%, rgba(251, 191, 36, 0.14), transparent 55%),
     linear-gradient(180deg, #252b35 0%, #171a20 100%);
   border: 1px solid #333b48;
   margin-bottom: 20px;
-  overflow: hidden;
+  padding: 16px;
 }
 
 .hotspot {
   position: absolute;
-  background: rgba(15, 23, 42, 0.88);
+  min-height: 44px;
+  background: rgba(15, 23, 42, 0.9);
   color: #f8fafc;
   border: 1px solid #64748b;
   border-radius: 10px;
   padding: 10px 14px;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
@@ -74,22 +74,22 @@ body {
 
 .hotspot-painting {
   top: 28px;
-  left: 8%;
+  left: 6%;
 }
 
 .hotspot-bookshelf {
-  top: 32px;
-  right: 8%;
+  top: 28px;
+  right: 6%;
 }
 
 .hotspot-desk {
-  bottom: 34px;
-  left: 16%;
+  bottom: 28px;
+  left: 12%;
 }
 
 .hotspot-door {
-  bottom: 34px;
-  right: 16%;
+  bottom: 28px;
+  right: 12%;
 }
 
 /* Панель огляду */
@@ -126,11 +126,13 @@ body {
 
 .lock-controls {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
 #code-input {
   width: 150px;
+  min-height: 44px;
   padding: 10px 14px;
   font-size: 1.15rem;
   letter-spacing: 0.25em;
@@ -147,6 +149,7 @@ body {
 }
 
 #submit-code-btn {
+  min-height: 44px;
   padding: 10px 20px;
   font-size: 0.95rem;
   font-weight: 600;
@@ -200,13 +203,39 @@ body {
   display: none;
 }
 
-@media (max-width: 600px) {
+/* Адаптація під телефон (екрани до 640px) */
+@media (max-width: 640px) {
+  body {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .room-wrapper {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
   .room-scene {
-    height: 320px;
+    position: static;
+    min-height: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .hotspot {
-    font-size: 0.8rem;
-    padding: 8px 10px;
+    position: static;
+    width: 100%;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+  .lock-controls {
+    flex-direction: column;
+  }
+
+  #code-input,
+  #submit-code-btn {
+    width: 100%;
   }
 }
