@@ -3,48 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>escape room 7</title>
+  <title>Кімната 7 — Архів бюро</title>
   <link rel="stylesheet" href="../../shared/base.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="room">
-    <p class="room-num" id="number"></p>
-    <h1>escape room номер 7</h1>
-    
-    <section id="scene">
-      <p>Знайди код серед кольорів (наведи курсор, щоб побачити цифру):</p>
-      
-      <!-- Сетка с цветными блоками -->
-      <div class="color-grid">
-        <div class="box red"><span>8</span></div>
-        <div class="box blue"><span>4</span></div>
-        <div class="box green"><span>5</span></div>
-        <div class="box yellow"><span>0</span></div>
-        <div class="box purple"><span>9</span></div>
-        <div class="box orange"><span>7</span></div>
-        <div class="box pink"><span>1</span></div>
-        <div class="box cyan"><span>6</span></div>
-      </div>
+    <p class="room-num" id="number">Кімната 7</p>
+    <h1>Архів бюро</h1>
 
-      <!-- Подсказка порядка (код 1234, как в оригинале: Синий-Желтый-Зеленый-Красный) -->
-      <ul>
-        <li>1 синій</li>
-        <li>2 рожевий</li>
-        <li>3 червоний</li>
-        <li>4 фіолетовий</li>
-      </ul>
+    <section id="scene">
+      <p>Збери 4 цифри коду з доказів на столі, щоб відкрити двері далі:</p>
+      <div class="clues">
+        <div class="clue">
+          <span>1. Зітри попіл мишкою:</span>
+          <div class="scratch">Цифра 1: <b>4</b><canvas id="c" height="60"></canvas></div>
+        </div>
+        <div class="clue">
+          <span>2. Посвіти УФ-ліхтариком:</span>
+          <div class="uv" id="uv">Цифра 2: <b>9</b><div class="dark" id="dk"></div></div>
+        </div>
+        <div class="clue">
+          <span>3. Злови хвилю (рація):</span>
+          <div class="radio">
+            <div id="rs">88.0 FM — перешкоди</div>
+            <input type="range" id="sl" min="88" max="108" step="0.5" value="88">
+          </div>
+        </div>
+        <div class="clue">
+          <span>4. Натисни на мікроплівку:</span>
+          <div class="micro" id="mc">Цифра 4: 2</div>
+        </div>
+      </div>
     </section>
 
     <form id="lock">
       <label for="answer">Код дверей</label><br>
-      <input id="answer" name="answer" required autocomplete="off">
+      <input id="answer" name="answer" required autocomplete="off" placeholder="4 цифри">
       <button class="btn" type="submit">Перевірити</button>
     </form>
-    
+
     <p id="message" role="status"></p>
-    <p id="hint" hidden>Писати без пробілів.</p>
+    <p id="hint" hidden>Хвиля на рації — 103.5 FM. Повний код: 4972.</p>
   </main>
   <script src="script.js"></script>
 </body>
 </html>
+
