@@ -1,42 +1,11 @@
-.color-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 70px);
-  gap: 12px;
-  margin: 20px 0;
-}
-
-.box {
-  width: 70px;
-  height: 70px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 26px;
-  font-weight: bold;
-  color: white;
-  cursor: pointer;
-  user-select: none;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-}
-
-/* Прячем цифру */
-.box span {
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-
-/* Показываем цифру при наведении */
-.box:hover span {
-  opacity: 1;
-}
-
-/* Цвета блоков */
-.red    { background-color: #e74c3c; }
-.blue   { background-color: #3498db; }
-.green  { background-color: #2ecc71; }
-.yellow { background-color: #f1c40f; color: #222; }
-.purple { background-color: #9b59b6; }
-.orange { background-color: #e67e22; }
-.pink   { background-color: #fd79a8; }
-.cyan   { background-color: #00cec9; }
+.clues { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 15px 0; }
+.clue { background: #1e293b; padding: 10px; border-radius: 8px; border: 1px solid #334155; font-size: 14px; }
+.clue span { display: block; margin-bottom: 6px; color: #94a3b8; font-size: 12px; }
+.scratch { position: relative; height: 60px; background: #fef3c7; color: #991b1b; display: flex; align-items: center; justify-content: center; font-size: 18px; border-radius: 4px; overflow: hidden; }
+canvas { position: absolute; inset: 0; cursor: crosshair; }
+.uv { position: relative; height: 60px; background: #1e1b4b; color: #38bdf8; display: flex; align-items: center; justify-content: center; font-size: 18px; border-radius: 4px; overflow: hidden; }
+.dark { position: absolute; inset: 0; background: radial-gradient(circle 35px at var(--x, -99px) var(--y, -99px), transparent 0%, #090d16 100%); }
+.radio { background: #0f172a; padding: 8px; border-radius: 4px; text-align: center; color: #22c55e; font-size: 13px; }
+.radio input { width: 100%; margin-top: 5px; cursor: pointer; }
+.micro { height: 60px; background: #334155; display: flex; align-items: center; justify-content: center; font-size: 6px; cursor: pointer; border-radius: 4px; transition: 0.2s; }
+.micro.zoom { font-size: 18px; font-weight: bold; color: #fbbf24; }
