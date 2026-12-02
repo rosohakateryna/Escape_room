@@ -19,60 +19,106 @@
     </svg>
 
     <header class="station-header">
-      <div class="badge">🚇 РІВЕНЬ -4 · ЗАРОСЛИЙ ПЕРОН</div>
+      <div class="badge">🚇 РІВЕНЬ -4 · ТУНЕЛЬНА ДИСПЕТЧЕРСЬКА</div>
       <h1>Кімната № 4 — Станція-привид «Смарагдова»</h1>
     </header>
 
     <section id="scene" class="concrete-panel">
       <div class="moss-hang-left" aria-hidden="true"></div>
       <p class="story">
-        Натисни на <strong>4 інтерактивні об’єкти</strong> на станції, щоб знайти цифри коду по порядку (від 1-ї до 4-ї),
-        а потім введи 4-значний код у поле нижче, щоб пройти в <strong>Кімнату № 5</strong>.
+        Натисни на картки пульта керування, щоб увімкнути потрібні системи й побачити цифри коду.
       </p>
 
-      <!-- 4 кнопки-схованки з цифрами -->
-      <div class="spots-grid">
-        <button type="button" class="spot-btn" data-order="1" data-digit="3">
-          <span class="spot-tag">1-ША ЦИФРА</span>
-          <span class="spot-icon">🌿</span>
-          <span class="spot-label">Під мохом</span>
-          <span class="spot-value">???</span>
-        </button>
-
-        <button type="button" class="spot-btn" data-order="2" data-digit="8">
-          <span class="spot-tag">2-ГА ЦИФРА</span>
-          <span class="spot-icon">🪲</span>
-          <span class="spot-label">Біля мошки</span>
-          <span class="spot-value">???</span>
-        </button>
-
-        <button type="button" class="spot-btn" data-order="3" data-digit="1">
-          <span class="spot-tag">3-ТЯ ЦИФРА</span>
-          <span class="spot-icon">🔦</span>
-          <span class="spot-label">У ліхтарі</span>
-          <span class="spot-value">???</span>
-        </button>
-
-        <button type="button" class="spot-btn" data-order="4" data-digit="6">
-          <span class="spot-tag">4-ТА ЦИФРА</span>
-          <span class="spot-icon">🚪</span>
-          <span class="spot-label">На люку</span>
-          <span class="spot-value">???</span>
-        </button>
+      <div class="log-note">
+        <div class="note-pin">📌 Правило чергового:</div>
+        <ul>
+          <li>Увімкни <strong>Вентиляцію</strong>, <strong>Світло</strong> та <strong>Зв’язок</strong>.</li>
+          <li><strong>Насос тунелю</strong> залиш вимкненим.</li>
+        </ul>
       </div>
 
-      <div id="found-code-box" class="found-box">
-        Зібрано цифр: <strong id="found-count">0 / 4</strong> · Код: <strong id="found-code">----</strong>
+      <div class="control-board">
+        <div class="board-title">⚡ ПУЛЬТ КЕРУВАННЯ — ТИСНИ КАРТКИ</div>
+
+        <div class="cards-grid">
+          <button type="button" class="flip-card" data-key="vent" data-digit="7" aria-pressed="false">
+            <span class="flip-inner">
+              <span class="card-face card-front">
+                <span class="led"></span>
+                <span class="card-icon">🌀</span>
+                <span class="card-name">Вентиляція</span>
+                <span class="card-state">ВИМК</span>
+              </span>
+              <span class="card-face card-back">
+                <span class="back-label">ЦИФРА 1</span>
+                <span class="back-digit">7</span>
+                <span class="back-note">натисни ще раз, щоб повернути</span>
+              </span>
+            </span>
+          </button>
+
+          <button type="button" class="flip-card" data-key="pump" data-digit="4" aria-pressed="false">
+            <span class="flip-inner">
+              <span class="card-face card-front">
+                <span class="led"></span>
+                <span class="card-icon">💧</span>
+                <span class="card-name">Насос тунелю</span>
+                <span class="card-state">ВИМК</span>
+              </span>
+              <span class="card-face card-back">
+                <span class="back-label">ЦИФРА 2</span>
+                <span class="back-digit">4</span>
+                <span class="back-note">натисни ще раз, щоб повернути</span>
+              </span>
+            </span>
+          </button>
+
+          <button type="button" class="flip-card" data-key="light" data-digit="9" aria-pressed="false">
+            <span class="flip-inner">
+              <span class="card-face card-front">
+                <span class="led"></span>
+                <span class="card-icon">💡</span>
+                <span class="card-name">Світло</span>
+                <span class="card-state">ВИМК</span>
+              </span>
+              <span class="card-face card-back">
+                <span class="back-label">ЦИФРА 3</span>
+                <span class="back-digit">9</span>
+                <span class="back-note">натисни ще раз, щоб повернути</span>
+              </span>
+            </span>
+          </button>
+
+          <button type="button" class="flip-card" data-key="radio" data-digit="2" aria-pressed="false">
+            <span class="flip-inner">
+              <span class="card-face card-front">
+                <span class="led"></span>
+                <span class="card-icon">📻</span>
+                <span class="card-name">Зв’язок</span>
+                <span class="card-state">ВИМК</span>
+              </span>
+              <span class="card-face card-back">
+                <span class="back-label">ЦИФРА 4</span>
+                <span class="back-digit">2</span>
+                <span class="back-note">натисни ще раз, щоб повернути</span>
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <div id="terminal-display" class="terminal-screen">
+          СТАТУС: ОЧІКУВАННЯ КОМАНД ПУЛЬТА
+        </div>
       </div>
     </section>
 
     <form id="answer-form" class="access-panel">
-      <label for="answer-input">🔐 Введіть знайдений код:</label>
+      <label for="answer-input">🔐 Введи код для переходу в Кімнату № 5:</label>
       <div class="input-row">
         <input
           id="answer-input"
           type="text"
-          placeholder="Введіть 4 цифри..."
+          placeholder="Введіть код..."
           autocomplete="off"
           required
         />
@@ -82,7 +128,7 @@
 
     <p id="message" aria-live="polite"></p>
     <p id="hint" hidden>
-      💡 Підказка: натисніть усі 4 кнопки («Під мохом», «Біля мошки», «У ліхтарі», «На люку») — вийде код <strong>3816</strong>. Введіть <strong>3816</strong> і натисніть «Перевірити».
+      💡 Підказка: увімкни картки «Вентиляція», «Світло» та «Зв’язок» (а «Насос тунелю» залиш вимкненим). Код переходу: <strong>7492</strong>.
     </p>
   </main>
 
