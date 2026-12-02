@@ -3,30 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Кімната 5 — Стара серверна</title>
-  <link rel="stylesheet" href="../shared/base.css"> <!-- залиш як у шаблоні -->
+  <title>Термінал ОМЕГА-7 // Доступ обмежено</title>
+  <!-- Залиш підключення з шаблону, якщо їхні назви відрізняються -->
+  <link rel="stylesheet" href="../shared/style.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="room">
-    <h1>Кімната 5: Стара серверна</h1>
-    
+  <div class="scanlines"></div>
+  
+  <main class="terminal-window">
+    <header class="terminal-header">
+      <div class="dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <div class="status-badge">SYSTEM: LOCKED</div>
+    </header>
+
+    <h1>Шлюз безпеки // Сервер AEGIS</h1>
+
+    <!-- Обов'язковий блок загадки -->
     <div id="scene">
-      <p>Двері за вами зачинилися. На старому моніторі блимає курсор і напис:</p>
-      <p><strong>«Рік презентації першого iPhone мінус кількість бітів в одному байті»</strong>.</p>
+      <p class="typing-text">УВАГА! Виявлено несанкціоноване вторгнення. Шлюз заблоковано.</p>
+      
+      <div class="system-logs">
+        <div class="log-line">[03:14:01] Ініціалізація ядра <strong>AEGIS</strong>... OK</div>
+        <div class="log-line error">[03:14:05] Збій протоколу безпеки: код <strong>404</strong></div>
+        <div class="log-line">[03:14:09] Активні вузли живлення: 
+          <span class="nodes">
+            <i class="node active"></i>
+            <i class="node active"></i>
+            <i class="node active"></i>
+            <i class="node offline"></i>
+          </span>
+        </div>
+      </div>
+
+      <div class="cipher-instruction">
+        <strong>Формула ключа доступу:</strong><br>
+        <code>[Код збою] + [Перша велика літера сервера] + [Кількість зелених вузлів]</code>
+      </div>
     </div>
 
-    <!-- Поле вводу та кнопка з шаблону залишаються без змін -->
-    <form id="answer-form">
-      <input type="text" id="answer-input" placeholder="Введіть код..." required>
-      <button type="submit">Відкрити</button>
+    <!-- Форма введення (залиш id та класи такими ж, як у room-template!) -->
+    <form id="answer-form" class="access-form">
+      <div class="input-wrapper">
+        <span class="prompt">&gt;_</span>
+        <input type="text" id="answer-input" placeholder="ВВЕДІТЬ КЛЮЧ..." autocomplete="off" required>
+      </div>
+      <button type="submit" class="hack-btn">ЗЛАМАТИ ШЛЮЗ</button>
     </form>
 
     <p id="feedback"></p>
-    <p id="hint" hidden>Підказка: 2007 мінус 8.</p>
+    
+    <!-- Обов'язковий блок підказки -->
+    <p id="hint" hidden>
+      💡 Підказка системи: збери без пробілів — червоний код збою (3 цифри) + перша літера назви сервера (велика латинська) + скільки зелених кружечків світиться.
+    </p>
   </main>
 
-  <script src="../shared/app.js"></script> <!-- залиш як у шаблоні -->
+  <!-- Залиш підключення скриптів як у room-template -->
+  <script src="../shared/script.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
