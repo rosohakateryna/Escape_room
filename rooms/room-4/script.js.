@@ -1,27 +1,73 @@
 const number = 4;
 const next = "../room-5/index.html";
-const validAnswers = new Set(["МЕТР", "METR"]);
+const correctCode = "7492";
 
+const switchButtons = document.querySelectorAll(".switch-btn");
+const terminalDisplay = document.getElementById("terminal-display");
 const form = document.getElementById("answer-form");
 const input = document.getElementById("answer-input");
 const message = document.getElementById("message");
 const hint = document.getElementById("hint");
 
+const state = {
+  vent: false,
+  pump: false,
+  light: false,
+  radio: false
+};
+
 let wrongAttempts = 0;
+
+function updateBoard() {
+  if (state.pump) {
+    terminalDisplay.textContent = "ПОМИЛКА: ПЕРЕВАНТАЖЕННЯ ВІД НАСОСА! ВИМКНІТЬ НАСОС";
+    terminalDisplay.className = "terminal-screen error";
+    return;
+  }
+
+  if (state.vent && state.light && state.radio) {
+    terminalDisplay.textContent = `ЖИВЛЕННЯ В НОРМІ · КОД ШЛЮЗУ: ${correctCode}`;
+    terminalDisplay.className = "terminal-screen ready";
+    return;
+  }
+
+  const activeCount = [state.vent, state.light, state.radio].filter(Boolean).length;
+  terminalDisplay.textContent = `СТАТУС: ПІД’ЄДНАНО ${activeCount} З 3 КОНТУРІВ [----]`;
+  terminalDisplay.className = "terminal-screen";
+}
+
+switchButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const key = btn.dataset.switch;
+    state[key] = !state[key];
+
+    btn.classList.toggle("active", state[key]);
+    btn.setAttribute("aria-pressed", String(state[key]));
+
+    const stateLabel = btn.querySelector(".switch-state");
+    if (stateLabel) {
+      stateLabel.textContent = state[key] ? "УВІМК" : "ВИМК";
+    }
+
+    updateBoard();
+  });
+});
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const answer = input.value.trim().toUpperCase();
+  const userCode = input.value.trim();
 
-  if (validAnswers.has(answer)) {
-    message.textContent = "Код вірний! Переходимо до кімнати 5...";
+  if (userCode === correctCode) {
+    message.style.color = "#74f79f";
+    message.textContent = "Гермозатвор відчинено! Переходимо до кімнати № 5...";
     window.location.href = next;
     return;
   }
 
   wrongAttempts += 1;
-  message.textContent = `Невірний код. Спроба ${wrongAttempts} з 3.`;
+  message.style.color = "#f3a661";
+  message.textContent = `Невірний код доступу. Спроба ${wrongAttempts} з 3.`;
 
   if (wrongAttempts >= 3 && hint) {
     hint.hidden = false;
