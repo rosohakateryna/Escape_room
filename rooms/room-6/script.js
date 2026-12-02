@@ -6,6 +6,17 @@ const message = document.getElementById("message");
 const hint = document.getElementById("hint");
 const next = document.getElementById("next");
 
+const sound = document.getElementById("sound");
+let soundEnabled = true;
+let departureAudio;
+
+sound.addEventListener("click", () => {
+  soundEnabled = !soundEnabled;
+  sound.setAttribute("aria-pressed", String(soundEnabled));
+  sound.textContent = soundEnabled ? "Звук потяга · увімкнено" : "Звук потяга · вимкнено";
+  if (!soundEnabled && departureAudio) departureAudio.muted = true;
+});
+
 const code = document.getElementById("code");
 const correctRoute = ["spark", "echo", "wave", "pulse", "frost", "bridge"];
 let selected = [];
@@ -15,6 +26,7 @@ let attempts = 0;
 for (const station of stations) {
   station.addEventListener("click", () => {
     selected.push(station);
+    station.classList.add("r6-selected");
     const complete = selected.length === correctRoute.length;
     for (const button of stations) {
       button.disabled = complete || selected.includes(button);
@@ -28,7 +40,10 @@ for (const station of stations) {
 // Скидаємо маршрут, але зберігаємо кількість невдалих спроб.
 function clearRoute() {
   selected = [];
-  for (const station of stations) station.disabled = false;
+  for (const station of stations) {
+    station.disabled = false;
+    station.classList.remove("r6-selected");
+  }
   route.textContent = "Маршрут ще порожній.";
   check.disabled = true;
 }
@@ -56,6 +71,12 @@ check.addEventListener("click", () => {
     reset.disabled = true;
     code.readOnly = true;
     hint.hidden = true;
+    document.body.classList.add("r6-departed");
+    if (soundEnabled) {
+      departureAudio = new Audio("departure.wav");
+      departureAudio.volume = 0.65;
+      departureAudio.play().catch(() => {});
+    }
     next.focus();
     return;
   }

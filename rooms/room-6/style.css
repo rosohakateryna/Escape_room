@@ -55,3 +55,49 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ffda70; outline-offs
 
 .r6-stations small { display: block; margin-top: .35rem; color: #f0f7ff; }
 #code { display: block; width: 6rem; margin: .5rem 0 1rem; border-radius: .5rem; padding: .5rem; font: inherit; }
+
+body { position: relative; isolation: isolate; }
+.r6-tunnel {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.r6-tunnel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #071125e8, #07112580),
+    linear-gradient(0deg, #10162d 1%, transparent 70%),
+    url("metro.webp") 68% center / cover no-repeat;
+}
+.r6-room header { text-shadow: 0 2px 14px #060d1c; }
+#sound {
+  background: #152645;
+  color: #f0f7ff;
+  border-color: #829bf5;
+}
+.r6-stations .r6-selected:disabled {
+  border-color: #73f9de;
+  background: #17463f;
+  opacity: 1;
+}
+.r6-departed #route { border: 2px solid #73f9de; }
+@media (prefers-reduced-motion: no-preference) {
+  .r6-selected { animation: r6-signal .35s ease-out; }
+  .r6-departed .r6-tunnel::before { animation: r6-departure 2.8s ease-out both; }
+  .r6-departed .r6-next { animation: r6-door .55s ease-out; }
+}
+@keyframes r6-signal {
+  50% { box-shadow: 0 0 1.2rem #73f9de8c; }
+}
+@keyframes r6-departure {
+  from { transform: scale(1); }
+  35% { filter: brightness(1.35); }
+  to { transform: scale(1.17) translateX(3%); filter: brightness(.92); }
+}
+@keyframes r6-door {
+  from { transform: translateY(.5rem); opacity: .45; }
+  to { transform: translateY(0); opacity: 1; }
+}
