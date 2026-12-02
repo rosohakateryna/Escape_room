@@ -4,84 +4,354 @@
 
 body {
   margin: 0;
-  padding: 20px;
-  background: #14171d;
-  color: #e8ecf2;
-  font-family: system-ui, -apple-system, sans-serif;
-  line-height: 1.6;
+  padding: 20px 14px 40px;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1b2b22 0%, #101613 65%, #0a0e0c 100%);
+  color: #dce5df;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+  position: relative;
 }
 
-.room {
-  max-width: 680px;
+/* Літаючі мошки / спори */
+.fireflies {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.fireflies span {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #9ef08c;
+  box-shadow: 0 0 8px 2px rgba(158, 240, 140, 0.65);
+  opacity: 0;
+  animation: fly 9s infinite ease-in-out;
+}
+
+.fireflies span:nth-child(1) { top: 18%; left: 12%; animation-delay: 0s; }
+.fireflies span:nth-child(2) { top: 32%; left: 82%; animation-delay: 1.5s; animation-duration: 11s; }
+.fireflies span:nth-child(3) { top: 65%; left: 20%; animation-delay: 3s; }
+.fireflies span:nth-child(4) { top: 75%; left: 76%; animation-delay: 4.5s; animation-duration: 8s; }
+.fireflies span:nth-child(5) { top: 45%; left: 48%; animation-delay: 2s; }
+.fireflies span:nth-child(6) { top: 12%; left: 64%; animation-delay: 5.5s; }
+.fireflies span:nth-child(7) { top: 82%; left: 38%; animation-delay: 1s; animation-duration: 12s; }
+.fireflies span:nth-child(8) { top: 52%; left: 90%; animation-delay: 6s; }
+
+@keyframes fly {
+  0%, 100% {
+    transform: translate(0, 0) scale(0.7);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate(22px, -28px) scale(1.15);
+    opacity: 0.95;
+  }
+  75% {
+    transform: translate(-16px, -12px) scale(0.85);
+    opacity: 0.5;
+  }
+}
+
+/* Основний бетонний блок станції */
+.station-wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 24px;
-  background: #1e232c;
-  border: 1px solid #323946;
-  border-radius: 12px;
+  background: linear-gradient(180deg, #252b28 0%, #1c211f 100%);
+  border: 2px solid #38463e;
+  border-radius: 14px;
+  padding: 34px 22px 24px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(24, 48, 34, 0.45);
+}
+
+/* Свисаючий мох зверху */
+.moss-top {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 36px;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.45));
+}
+
+.station-header {
+  margin-bottom: 18px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #a3e4b7;
+  background: #1a3023;
+  border: 1px solid #386148;
+  border-radius: 6px;
+  margin-bottom: 8px;
 }
 
 h1 {
-  margin: 0 0 16px;
-  font-size: 1.5rem;
-  color: #9be7d8;
+  margin: 0;
+  font-size: 1.55rem;
+  color: #e4f2e8;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
 }
 
-#scene {
-  padding: 16px;
-  margin-bottom: 20px;
-  background: #171b22;
-  border-left: 4px solid #7aa2f7;
+/* Блок сцени */
+.concrete-panel {
+  position: relative;
+  background: #171c19;
+  border: 1px solid #303b35;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+/* Смужка моху на внутрішньому блоці */
+.moss-hang-left {
+  position: absolute;
+  top: -1px;
+  right: 24px;
+  width: 90px;
+  height: 14px;
+  background: #355940;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 16px;
+  box-shadow: -28px 0 0 -3px #294632, 18px 0 0 -4px #416d4e;
+}
+
+.story {
+  margin-top: 0;
+  color: #cbd6cf;
+}
+
+/* Нотатка чергового */
+.log-note {
+  background: #232925;
+  border-left: 4px solid #59986d;
   border-radius: 8px;
+  padding: 12px 14px;
+  margin: 14px 0 18px;
+  font-size: 0.95rem;
 }
 
-#scene ul {
-  margin: 10px 0;
-  padding-left: 20px;
+.note-pin {
+  font-weight: 700;
+  color: #9be0b0;
+  margin-bottom: 6px;
 }
 
-#answer-form {
+.log-note p {
+  margin: 0 0 8px;
+}
+
+.log-note ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.log-note li {
+  margin-bottom: 4px;
+}
+
+/* Пульт керування */
+.control-board {
+  background: #121614;
+  border: 1px solid #34423a;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.board-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #8ab899;
+  margin-bottom: 12px;
+}
+
+.switches-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 540px) {
+  .switches-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.switch-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 12px 8px;
+  background: #222825;
+  border: 1px solid #3b4740;
+  border-radius: 10px;
+  color: #d6e0da;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.switch-btn:hover {
+  background: #2a332e;
+  border-color: #567362;
+}
+
+.switch-btn:active {
+  transform: scale(0.97);
+}
+
+.led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4e5953;
+  box-shadow: inset 0 0 2px #000;
+}
+
+.switch-btn.active {
+  background: #1b3626;
+  border-color: #57b879;
+  box-shadow: 0 0 14px rgba(87, 184, 121, 0.22);
+}
+
+.switch-btn.active .led {
+  background: #67f295;
+  box-shadow: 0 0 8px #67f295;
+}
+
+.switch-icon {
+  font-size: 1.35rem;
+}
+
+.switch-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.switch-state {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #161a18;
+  color: #8a9990;
+}
+
+.switch-btn.active .switch-state {
+  background: #275439;
+  color: #a9f5c2;
+}
+
+/* Екран пульта */
+.terminal-screen {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #0d120f;
+  border: 1px solid #2b3b31;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #7d9686;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.terminal-screen.ready {
+  color: #74f79f;
+  border-color: #469c63;
+  background: #102418;
+  text-shadow: 0 0 8px rgba(116, 247, 159, 0.45);
+}
+
+.terminal-screen.error {
+  color: #f5826e;
+  border-color: #8f3d32;
+  background: #241210;
+}
+
+/* Форма введення коду */
+.access-panel {
+  background: #191f1c;
+  border: 1px solid #323e37;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.access-panel label {
+  display: block;
+  font-weight: 600;
+  color: #b7ccb9;
+  margin-bottom: 8px;
+}
+
+.input-row {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  align-items: center;
 }
 
 #answer-input {
   flex: 1 1 180px;
-  padding: 10px 12px;
+  padding: 11px 14px;
   font-size: 1rem;
-  color: #ffffff;
-  background: #12151a;
-  border: 1px solid #454f63;
+  color: #eef7f1;
+  background: #101412;
+  border: 1px solid #43574b;
   border-radius: 8px;
+  outline: none;
 }
 
-button {
-  padding: 10px 18px;
+#answer-input:focus {
+  border-color: #67c989;
+}
+
+.submit-btn {
+  padding: 11px 20px;
   font-size: 1rem;
-  font-weight: 600;
-  color: #111418;
-  background: #7aa2f7;
+  font-weight: 700;
+  color: #0d1711;
+  background: linear-gradient(180deg, #6fd692 0%, #4db370 100%);
   border: none;
   border-radius: 8px;
   cursor: pointer;
 }
 
-button:hover {
-  background: #9bb8fa;
+.submit-btn:hover {
+  background: linear-gradient(180deg, #83e3a3 0%, #59c27d 100%);
 }
 
 #message {
   min-height: 1.4em;
   margin: 12px 0 0;
-  color: #f7b267;
+  font-weight: 600;
+  color: #f3a661;
 }
 
 #hint {
   margin: 12px 0 0;
-  padding: 12px 16px;
-  background: #252b37;
-  border-left: 4px solid #9be7d8;
+  padding: 12px 15px;
+  background: #1d2e24;
+  border-left: 4px solid #67c989;
   border-radius: 8px;
-  color: #dce4f2;
+  color: #d6ede0;
 }
