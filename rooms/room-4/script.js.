@@ -1,67 +1,51 @@
 const number = 4;
 const next = "../room-5/index.html";
-const correctCode = "7492";
+const correctCode = "5710";
 
-const cards = document.querySelectorAll(".sys-card");
-const terminalDisplay = document.getElementById("terminal-display");
+const objButtons = document.querySelectorAll(".obj-btn");
+const openedCountEl = document.getElementById("opened-count");
+const assembledCodeEl = document.getElementById("assembled-code");
 const form = document.getElementById("answer-form");
 const input = document.getElementById("answer-input");
 const message = document.getElementById("message");
 const hint = document.getElementById("hint");
 
-const state = {
-  light: false,
-  gen: false,
-  vent: false,
-  radio: false
+const digitsByOrder = {
+  1: null,
+  2: null,
+  3: null,
+  4: null
 };
 
 let wrongAttempts = 0;
 
-function updateDisplay() {
-  if (!terminalDisplay) return;
+function updateCodeTracker() {
+  const values = [digitsByOrder[1], digitsByOrder[2], digitsByOrder[3], digitsByOrder[4]];
+  const count = values.filter((v) => v !== null).length;
 
-  if (state.vent) {
-    terminalDisplay.textContent = "УВАГА: ВЕНТИЛЯЦІЯ УВІМКНЕНА — ВИМКНИ ЇЇ";
-    terminalDisplay.className = "terminal-screen error";
-    return;
+  if (openedCountEl) {
+    openedCountEl.textContent = `${count} / 4`;
   }
-
-  const onCount = [state.light, state.gen, state.radio].filter(Boolean).length;
-
-  if (onCount === 3) {
-    terminalDisplay.textContent = `УСІ СИСТЕМИ ГОТОВІ · КОД: ${correctCode}`;
-    terminalDisplay.className = "terminal-screen ready";
-  } else {
-    terminalDisplay.textContent = `УВІМКНЕНО: ${onCount} З 3 · ВЕНТИЛЯЦІЯ ВИМКНЕНА`;
-    terminalDisplay.className = "terminal-screen";
+  if (assembledCodeEl) {
+    assembledCodeEl.textContent = values.map((v) => (v !== null ? v : "-")).join("");
   }
 }
 
-cards.forEach((card) => {
-  card.addEventListener("click", () => {
-    const key = card.dataset.key;
-    const digit = card.dataset.digit;
-    if (!key || !(key in state)) return;
+objButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const order = Number(btn.dataset.order);
+    const digit = btn.dataset.digit;
 
-    state[key] = !state[key];
-    const isOn = state[key];
+    digitsByOrder[order] = digit;
+    btn.classList.add("found");
+    btn.setAttribute("aria-pressed", "true");
 
-    card.classList.toggle("active", isOn);
-    card.setAttribute("aria-pressed", String(isOn));
-
-    const stateEl = card.querySelector(".card-state");
-    if (stateEl) {
-      stateEl.textContent = isOn ? "УВІМК" : "ВИМК";
+    const numEl = btn.querySelector(".obj-num");
+    if (numEl) {
+      numEl.textContent = digit;
     }
 
-    // У Вентиляції цифра 9 видна завжди; у решти з'являється при УВІМК
-    const digitEl = card.querySelector(".card-digit");
-    if (digitEl && key !== "vent") {
-      digitEl.textContent = isOn ? digit : "?";
-    }
-
-    updateDisplay();
+    updateCodeTracker();
   });
 });
 
@@ -69,9 +53,9 @@ if (form && input) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const answer = input.value.trim();
+    const userAnswer = input.value.trim();
 
-    if (answer === correctCode) {
+    if (userAnswer === correctCode) {
       if (message) {
         message.style.color = "#74f79f";
         message.textContent = "Код вірний! Переходимо в Кімнату № 5...";
@@ -92,4 +76,4 @@ if (form && input) {
   });
 }
 
-updateDisplay();
+updateCodeTracker();
