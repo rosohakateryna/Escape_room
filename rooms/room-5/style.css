@@ -1,0 +1,43 @@
+body {
+  background: radial-gradient(circle at top, #172554 0%, #090d16 65%);
+  color: #e5e7eb;
+}
+
+.room {
+  max-width: 700px;
+  margin: 24px auto;
+  padding: 22px;
+  background: rgba(17, 24, 39, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+#scene {
+  margin: 16px 0;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.9);
+  border-left: 4px solid #38bdf8;
+  border-radius: 8px;
+}
+
+#scene ul {
+  padding-left: 20px;
+}
+
+#scene li {
+  margin: 8px 0;
+}
+
+#scene code {
+  color: #7dd3fc;
+}
+
+#hint {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: rgba(14, 116, 144, 0.25);
+  border: 1px solid rgba(103, 232, 249, 0.4);
+  border-radius: 8px;
+  color: #cffafe;
+}
