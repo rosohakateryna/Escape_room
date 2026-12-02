@@ -39,7 +39,6 @@ body {
 .fireflies span:nth-child(5) { top: 45%; left: 48%; animation-delay: 2s; }
 .fireflies span:nth-child(6) { top: 12%; left: 64%; animation-delay: 5.5s; }
 .fireflies span:nth-child(7) { top: 82%; left: 38%; animation-delay: 1s; animation-duration: 12s; }
-.fireflies span:nth-child(8) { top: 52%; left: 90%; animation-delay: 6s; }
 
 @keyframes fly {
   0%, 100% {
@@ -133,146 +132,119 @@ h1 {
   color: #cbd6cf;
 }
 
-.control-board {
-  background: #121614;
-  border: 1px solid #34423a;
+/* Сцена з об'єктами */
+.room-stage {
+  background: #111613;
+  border: 1px solid #2e3d34;
   border-radius: 10px;
   padding: 14px;
-}
-
-.board-title {
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: #8ab899;
-  margin-bottom: 12px;
-}
-
-.cards-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
   margin-bottom: 14px;
-}
-
-@media (min-width: 540px) {
-  .cards-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.sys-card {
   display: flex;
   flex-direction: column;
+  gap: 12px;
+}
+
+.middle-row {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 6px;
-  padding: 14px 10px;
-  background: #222825;
-  border: 1px solid #3b4740;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bottom-row {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Кнопки-об'єкти з чіткою білою обводкою */
+.obj-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
   border-radius: 10px;
-  color: #d6e0da;
+  border: 2px solid #ffffff;
+  background: #1f2923;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.14), 0 6px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
-.sys-card:hover {
-  background: #2a332e;
-  border-color: #567362;
+.obj-btn:hover {
+  background: #2b3a31;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28), 0 8px 18px rgba(0, 0, 0, 0.55);
 }
 
-.sys-card:active {
+.obj-btn:active {
   transform: scale(0.97);
 }
 
-.sys-card.active {
-  background: #1b3626;
-  border-color: #57b879;
-  box-shadow: 0 0 14px rgba(87, 184, 121, 0.22);
+.obj-btn.found {
+  background: #1b3b28;
+  box-shadow: 0 0 0 2px #7cffaa, 0 0 16px rgba(124, 255, 170, 0.35);
 }
 
-.sys-card.preset-card {
-  border-color: #566e5e;
+.obj-wire {
+  align-self: center;
+  position: relative;
+  margin-top: 12px;
 }
 
-.led {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #4e5953;
+.wire-line {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 14px;
+  background: #ffffff;
+  border-radius: 2px;
 }
 
-.sys-card.active .led {
-  background: #67f295;
-  box-shadow: 0 0 8px #67f295;
+.obj-moss {
+  margin-left: auto;
+  background: #233b2b;
 }
 
-.card-icon {
-  font-size: 1.4rem;
+.obj-bug {
+  background: #1d2922;
 }
 
-.card-name {
-  font-size: 0.86rem;
-  font-weight: 600;
-  text-align: center;
+.obj-hatch {
+  background: #1c2420;
 }
 
-.card-state {
-  font-size: 0.72rem;
-  font-weight: 700;
+.obj-num {
+  min-width: 28px;
   padding: 2px 8px;
-  border-radius: 4px;
-  background: #161a18;
-  color: #93a399;
-}
-
-.sys-card.active .card-state {
-  background: #275439;
-  color: #a9f5c2;
-}
-
-.card-digit {
-  margin-top: 2px;
-  min-width: 34px;
-  padding: 3px 8px;
   border-radius: 6px;
-  background: #111513;
-  border: 1px solid #2e3a33;
-  color: #788a7f;
+  background: #0d120f;
+  border: 1px solid #ffffff;
+  color: #ffffff;
   font-family: "Courier New", Courier, monospace;
-  font-size: 1.25rem;
+  font-size: 1.05rem;
   font-weight: 800;
   text-align: center;
 }
 
-.sys-card.active .card-digit,
-.card-digit.shown {
-  background: #244d34;
-  border-color: #5cc480;
-  color: #82ffaa;
+.obj-btn.found .obj-num {
+  background: #295c3d;
+  color: #8cffb3;
 }
 
-.terminal-screen {
-  padding: 12px 14px;
+.code-tracker {
+  padding: 10px 14px;
   border-radius: 8px;
   background: #0d120f;
   border: 1px solid #2b3b31;
   font-family: "Courier New", Courier, monospace;
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: #7d9686;
+  font-size: 0.95rem;
+  color: #b7d1c0;
   text-align: center;
-}
-
-.terminal-screen.ready {
-  color: #74f79f;
-  border-color: #469c63;
-  background: #102418;
-}
-
-.terminal-screen.error {
-  color: #f5826e;
-  border-color: #8f3d32;
-  background: #241210;
 }
 
 .access-panel {
