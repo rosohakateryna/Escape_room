@@ -1,53 +1,13 @@
 const number = 4;
 const next = "../room-5/index.html";
-const correctCode = "5710";
+const correctCode = "6294";
 
-const objButtons = document.querySelectorAll(".obj-btn");
-const openedCountEl = document.getElementById("opened-count");
-const assembledCodeEl = document.getElementById("assembled-code");
 const form = document.getElementById("answer-form");
 const input = document.getElementById("answer-input");
 const message = document.getElementById("message");
 const hint = document.getElementById("hint");
 
-const digitsByOrder = {
-  1: null,
-  2: null,
-  3: null,
-  4: null
-};
-
 let wrongAttempts = 0;
-
-function updateCodeTracker() {
-  const values = [digitsByOrder[1], digitsByOrder[2], digitsByOrder[3], digitsByOrder[4]];
-  const count = values.filter((v) => v !== null).length;
-
-  if (openedCountEl) {
-    openedCountEl.textContent = `${count} / 4`;
-  }
-  if (assembledCodeEl) {
-    assembledCodeEl.textContent = values.map((v) => (v !== null ? v : "-")).join("");
-  }
-}
-
-objButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const order = Number(btn.dataset.order);
-    const digit = btn.dataset.digit;
-
-    digitsByOrder[order] = digit;
-    btn.classList.add("found");
-    btn.setAttribute("aria-pressed", "true");
-
-    const numEl = btn.querySelector(".obj-num");
-    if (numEl) {
-      numEl.textContent = digit;
-    }
-
-    updateCodeTracker();
-  });
-});
 
 if (form && input) {
   form.addEventListener("submit", (event) => {
@@ -75,5 +35,3 @@ if (form && input) {
     }
   });
 }
-
-updateCodeTracker();
