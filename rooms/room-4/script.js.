@@ -1,6 +1,6 @@
 const number = 4;
 const next = "../room-5/index.html";
-const correctCode = "7492";
+const correctCode = "742";
 
 const cards = document.querySelectorAll(".flip-card");
 const terminalDisplay = document.getElementById("terminal-display");
@@ -10,9 +10,9 @@ const message = document.getElementById("message");
 const hint = document.getElementById("hint");
 
 const state = {
-  vent: false,
-  pump: false,
   light: false,
+  gen: false,
+  vent: false,
   radio: false
 };
 
@@ -21,20 +21,20 @@ let wrongAttempts = 0;
 function updateStatus() {
   if (!terminalDisplay) return;
 
-  if (state.pump) {
-    terminalDisplay.textContent = "УВАГА: НАСОС УВІМКНЕНО! ВИМКНИ ЙОГО";
+  if (state.vent) {
+    terminalDisplay.textContent = "ВЕНТИЛЯЦІЯ УВІМКНЕНА — ВИМКНИ ЇЇ";
     terminalDisplay.className = "terminal-screen error";
     return;
   }
 
-  if (state.vent && state.light && state.radio) {
-    terminalDisplay.textContent = `УМОВУ ВИКОНАНО · КОД ДЛЯ ПЕРЕХОДУ: ${correctCode}`;
+  if (state.light && state.gen && state.radio) {
+    terminalDisplay.textContent = `ГОТОВО · КОД: ${correctCode}`;
     terminalDisplay.className = "terminal-screen ready";
     return;
   }
 
-  const activeCount = [state.vent, state.light, state.radio].filter(Boolean).length;
-  terminalDisplay.textContent = `УВІМКНЕНО ПОТРІБНИХ СИСТЕМ: ${activeCount} З 3`;
+  const onCount = Object.values(state).filter(Boolean).length;
+  terminalDisplay.textContent = `УВІМКНЕНО СИСТЕМ: ${onCount} З 4`;
   terminalDisplay.className = "terminal-screen";
 }
 
@@ -43,7 +43,6 @@ cards.forEach((card) => {
     const key = card.dataset.key;
     if (!key || !(key in state)) return;
 
-    // Перемикаємо стан увімк/вимк і перевертаємо картку туди/назад
     state[key] = !state[key];
     const isOn = state[key];
 
