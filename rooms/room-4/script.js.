@@ -1,50 +1,62 @@
 const number = 4;
 const next = "../room-5/index.html";
-const correctCode = "3816";
+const correctCode = "7492";
 
-const spotButtons = document.querySelectorAll(".spot-btn");
-const foundCountEl = document.getElementById("found-count");
-const foundCodeEl = document.getElementById("found-code");
+const cards = document.querySelectorAll(".flip-card");
+const terminalDisplay = document.getElementById("terminal-display");
 const form = document.getElementById("answer-form");
 const input = document.getElementById("answer-input");
 const message = document.getElementById("message");
 const hint = document.getElementById("hint");
 
-const collected = {
-  1: null,
-  2: null,
-  3: null,
-  4: null
+const state = {
+  vent: false,
+  pump: false,
+  light: false,
+  radio: false
 };
 
 let wrongAttempts = 0;
 
-function refreshCodePreview() {
-  const digits = [collected[1], collected[2], collected[3], collected[4]];
-  const count = digits.filter((d) => d !== null).length;
+function updateStatus() {
+  if (!terminalDisplay) return;
 
-  if (foundCountEl) {
-    foundCountEl.textContent = `${count} / 4`;
+  if (state.pump) {
+    terminalDisplay.textContent = "УВАГА: НАСОС УВІМКНЕНО! ВИМКНИ ЙОГО";
+    terminalDisplay.className = "terminal-screen error";
+    return;
   }
-  if (foundCodeEl) {
-    foundCodeEl.textContent = digits.map((d) => (d !== null ? d : "-")).join("");
+
+  if (state.vent && state.light && state.radio) {
+    terminalDisplay.textContent = `УМОВУ ВИКОНАНО · КОД ДЛЯ ПЕРЕХОДУ: ${correctCode}`;
+    terminalDisplay.className = "terminal-screen ready";
+    return;
   }
+
+  const activeCount = [state.vent, state.light, state.radio].filter(Boolean).length;
+  terminalDisplay.textContent = `УВІМКНЕНО ПОТРІБНИХ СИСТЕМ: ${activeCount} З 3`;
+  terminalDisplay.className = "terminal-screen";
 }
 
-spotButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const order = Number(btn.dataset.order);
-    const digit = btn.dataset.digit;
+cards.forEach((card) => {
+  card.addEventListener("click", () => {
+    const key = card.dataset.key;
+    if (!key || !(key in state)) return;
 
-    collected[order] = digit;
-    btn.classList.add("revealed");
+    // Перемикаємо стан увімк/вимк і перевертаємо картку туди/назад
+    state[key] = !state[key];
+    const isOn = state[key];
 
-    const valueEl = btn.querySelector(".spot-value");
-    if (valueEl) {
-      valueEl.textContent = digit;
+    card.classList.toggle("active", isOn);
+    card.classList.toggle("flipped", isOn);
+    card.setAttribute("aria-pressed", String(isOn));
+
+    const label = card.querySelector(".card-state");
+    if (label) {
+      label.textContent = isOn ? "УВІМК" : "ВИМК";
     }
 
-    refreshCodePreview();
+    updateStatus();
   });
 });
 
@@ -52,12 +64,12 @@ if (form && input) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const userAnswer = input.value.trim();
+    const answer = input.value.trim();
 
-    if (userAnswer === correctCode) {
+    if (answer === correctCode) {
       if (message) {
         message.style.color = "#74f79f";
-        message.textContent = "Код вірний! Переходимо до кімнати № 5...";
+        message.textContent = "Код вірний! Переходимо в Кімнату № 5...";
       }
       window.location.href = next;
       return;
@@ -74,3 +86,5 @@ if (form && input) {
     }
   });
 }
+
+updateStatus();
