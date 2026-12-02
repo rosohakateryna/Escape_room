@@ -9,7 +9,7 @@
 <body>
   <div class="fireflies" aria-hidden="true">
     <span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
   </div>
 
   <main class="station-wrapper">
@@ -26,54 +26,48 @@
     <section id="scene" class="concrete-panel">
       <div class="moss-hang-left" aria-hidden="true"></div>
       <p class="story">
-        Натискай на об’єкти з білою обводкою, щоб побачити цифри коду по порядку:
-        <strong>1. Люк</strong> (знизу зліва) → <strong>2. Мох</strong> (справа) → <strong>3. Провід</strong> (зверху) → <strong>4. Букашка</strong>.
+        На занедбаній станції серед моху та світлячків на стіні видряпано шифр із <strong>4 цифр</strong>.
+        Розгадай кожен рядок ребуса по порядку й введи код нижче, щоб пройти в <strong>Кімнату № 5</strong>.
       </p>
 
-      <!-- Поле пошуку об'єктів з білою обводкою -->
-      <div class="room-stage">
-        <!-- 3. Провід (зверху) -> 1 -->
-        <button type="button" class="obj-btn obj-wire" data-order="3" data-digit="1" aria-pressed="false">
-          <span class="wire-line" aria-hidden="true"></span>
-          <span class="obj-title">🔌 Провід</span>
-          <span class="obj-num">?</span>
-        </button>
+      <div class="rebus-box">
+        <div class="rebus-title">🧩 РЕБУС НА СТІНІ ПЕРОНУ</div>
 
-        <div class="middle-row">
-          <!-- 4. Букашка (нерухома кнопка) -> 0 -->
-          <button type="button" class="obj-btn obj-bug" data-order="4" data-digit="0" aria-pressed="false">
-            <span class="obj-title">🪲 Букашка</span>
-            <span class="obj-num">?</span>
-          </button>
+        <div class="rebus-grid">
+          <div class="rebus-item">
+            <span class="rebus-badge">1-ША ЦИФРА</span>
+            <p class="rebus-eq">🚇 + 🚇 + 🚇 = 18</p>
+            <span class="rebus-sub">Чому дорівнює один 🚇?</span>
+          </div>
 
-          <!-- 2. Мох (справа) -> 7 -->
-          <button type="button" class="obj-btn obj-moss" data-order="2" data-digit="7" aria-pressed="false">
-            <span class="obj-title">🌿 Мох</span>
-            <span class="obj-num">?</span>
-          </button>
+          <div class="rebus-item">
+            <span class="rebus-badge">2-ГА ЦИФРА</span>
+            <p class="rebus-eq">10 − 8 = ?</p>
+            <span class="rebus-sub">Скільки колій лишилось?</span>
+          </div>
+
+          <div class="rebus-item">
+            <span class="rebus-badge">3-ТЯ ЦИФРА</span>
+            <p class="rebus-eq">3 × 3 = ?</p>
+            <span class="rebus-sub">Три гілки по три станції</span>
+          </div>
+
+          <div class="rebus-item">
+            <span class="rebus-badge">4-ТА ЦИФРА</span>
+            <p class="rebus-eq">12 ÷ 3 = ?</p>
+            <span class="rebus-sub">Ділимо порівну на трьох</span>
+          </div>
         </div>
-
-        <div class="bottom-row">
-          <!-- 1. Люк (знизу зліва) -> 5 -->
-          <button type="button" class="obj-btn obj-hatch" data-order="1" data-digit="5" aria-pressed="false">
-            <span class="obj-title">🕳️ Люк</span>
-            <span class="obj-num">?</span>
-          </button>
-        </div>
-      </div>
-
-      <div id="code-tracker" class="code-tracker">
-        Відкрито цифр: <strong id="opened-count">0 / 4</strong> · Код: <strong id="assembled-code">----</strong>
       </div>
     </section>
 
     <form id="answer-form" class="access-panel">
-      <label for="answer-input">🔐 Введи код для переходу в Кімнату № 5:</label>
+      <label for="answer-input">🔐 Введи 4-значний код для переходу в Кімнату № 5:</label>
       <div class="input-row">
         <input
           id="answer-input"
           type="text"
-          placeholder="Введіть код..."
+          placeholder="Введіть 4 цифри..."
           autocomplete="off"
           required
         />
@@ -83,7 +77,7 @@
 
     <p id="message" aria-live="polite"></p>
     <p id="hint" hidden>
-      💡 Підказка: натисни 4 кнопки з білою обводкою — Люк (5), Мох (7), Провід (1), Букашка (0). Разом вийде код <strong>5710</strong>.
+      💡 Підказка: 18 ÷ 3 = <strong>6</strong>, 10 − 8 = <strong>2</strong>, 3 × 3 = <strong>9</strong>, 12 ÷ 3 = <strong>4</strong>. Правильний код: <strong>6294</strong>.
     </p>
   </main>
 
