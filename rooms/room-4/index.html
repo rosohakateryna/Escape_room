@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Кімната № 4 — Занедбане депо «Смарагдова»</title>
+  <title>Кімната № 4 — Станція-привид «Смарагдова»</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -19,81 +19,70 @@
     </svg>
 
     <header class="station-header">
-      <div class="badge">🚇 РІВЕНЬ -4 · ТУНЕЛЬНА ДИСПЕТЧЕРСЬКА</div>
+      <div class="badge">🚇 РІВЕНЬ -4 · ЗАРОСЛИЙ ПЕРОН</div>
       <h1>Кімната № 4 — Станція-привид «Смарагдова»</h1>
     </header>
 
     <section id="scene" class="concrete-panel">
       <div class="moss-hang-left" aria-hidden="true"></div>
       <p class="story">
-        Навколо мокрий бетон, мох і дрібні мошки біля тусклого світла. Щоб пройти в <strong>Кімнату № 5</strong>,
-        натисни кнопки на пульті за правилом чергового, дізнайся код і введи його нижче.
+        Натисни на <strong>4 інтерактивні об’єкти</strong> на станції, щоб знайти цифри коду по порядку (від 1-ї до 4-ї),
+        а потім введи 4-значний код у поле нижче, щоб пройти в <strong>Кімнату № 5</strong>.
       </p>
 
-      <div class="log-note">
-        <div class="note-pin">📌 Правило чергового:</div>
-        <ul>
-          <li>Увімкни <strong>Вентиляцію</strong>, <strong>Освітлення</strong> та <strong>Зв’язок</strong>.</li>
-          <li><strong>Насос тунелю</strong> залиш вимкненим.</li>
-        </ul>
+      <!-- 4 кнопки-схованки з цифрами -->
+      <div class="spots-grid">
+        <button type="button" class="spot-btn" data-order="1" data-digit="3">
+          <span class="spot-tag">1-ША ЦИФРА</span>
+          <span class="spot-icon">🌿</span>
+          <span class="spot-label">Під мохом</span>
+          <span class="spot-value">???</span>
+        </button>
+
+        <button type="button" class="spot-btn" data-order="2" data-digit="8">
+          <span class="spot-tag">2-ГА ЦИФРА</span>
+          <span class="spot-icon">🪲</span>
+          <span class="spot-label">Біля мошки</span>
+          <span class="spot-value">???</span>
+        </button>
+
+        <button type="button" class="spot-btn" data-order="3" data-digit="1">
+          <span class="spot-tag">3-ТЯ ЦИФРА</span>
+          <span class="spot-icon">🔦</span>
+          <span class="spot-label">У ліхтарі</span>
+          <span class="spot-value">???</span>
+        </button>
+
+        <button type="button" class="spot-btn" data-order="4" data-digit="6">
+          <span class="spot-tag">4-ТА ЦИФРА</span>
+          <span class="spot-icon">🚪</span>
+          <span class="spot-label">На люку</span>
+          <span class="spot-value">???</span>
+        </button>
       </div>
 
-      <div class="control-board">
-        <div class="board-title">⚡ ПУЛЬТ КЕРУВАННЯ — ТИСНИ КНОПКИ</div>
-        <div class="switches-grid">
-          <button type="button" class="switch-btn" data-switch="vent" aria-pressed="false">
-            <span class="led"></span>
-            <span class="switch-icon">🌀</span>
-            <span class="switch-name">Вентиляція</span>
-            <span class="switch-state">ВИМК</span>
-          </button>
-
-          <button type="button" class="switch-btn" data-switch="pump" aria-pressed="false">
-            <span class="led"></span>
-            <span class="switch-icon">💧</span>
-            <span class="switch-name">Насос тунелю</span>
-            <span class="switch-state">ВИМК</span>
-          </button>
-
-          <button type="button" class="switch-btn" data-switch="light" aria-pressed="false">
-            <span class="led"></span>
-            <span class="switch-icon">💡</span>
-            <span class="switch-name">Освітлення</span>
-            <span class="switch-state">ВИМК</span>
-          </button>
-
-          <button type="button" class="switch-btn" data-switch="radio" aria-pressed="false">
-            <span class="led"></span>
-            <span class="switch-icon">📻</span>
-            <span class="switch-name">Зв’язок</span>
-            <span class="switch-state">ВИМК</span>
-          </button>
-        </div>
-
-        <div id="terminal-display" class="terminal-screen">
-          НАТИСНИ КНОПКИ НА ПУЛЬТІ, ЩОБ ОТРИМАТИ КОД
-        </div>
+      <div id="found-code-box" class="found-box">
+        Зібрано цифр: <strong id="found-count">0 / 4</strong> · Код: <strong id="found-code">----</strong>
       </div>
     </section>
 
     <form id="answer-form" class="access-panel">
-      <label for="answer-input">🔐 Введи код для переходу в Кімнату № 5:</label>
+      <label for="answer-input">🔐 Введіть знайдений код:</label>
       <div class="input-row">
         <input
           id="answer-input"
           type="text"
-          placeholder="Наприклад: 7492 або МЕТР"
+          placeholder="Введіть 4 цифри..."
           autocomplete="off"
           required
         />
         <button type="submit" class="submit-btn">Перевірити</button>
-        <button type="button" id="hint-btn" class="submit-btn">Підказка</button>
       </div>
     </form>
 
     <p id="message" aria-live="polite"></p>
     <p id="hint" hidden>
-      💡 Підказка: увімкни кнопки «Вентиляція», «Освітлення» і «Зв’язок» (а «Насос тунелю» не вмикай) — на екрані з’явиться код <strong>7492</strong>. Або введи <strong>7492</strong> чи <strong>МЕТР</strong> у поле вище.
+      💡 Підказка: натисніть усі 4 кнопки («Під мохом», «Біля мошки», «У ліхтарі», «На люку») — вийде код <strong>3816</strong>. Введіть <strong>3816</strong> і натисніть «Перевірити».
     </p>
   </main>
 
