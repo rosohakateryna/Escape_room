@@ -1,19 +1,32 @@
-<!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Кімната 5 — Вузол «Тінь»</title><link rel="stylesheet" href="../../shared/base.css"><link rel="stylesheet" href="style.css"></head>
-<body><main class="room">
-<p class="room-num" id="number"></p><h1>Кімната 5 — Вузол «Тінь»</h1>
-<section id="scene">
-<p>Аварійне світло ріже темряву серверного залу. Кулери гудуть рівно, а на захисному терміналі блимає запит тризначного коду виходу. На стіні біля замка світиться короткий системний лог:</p>
-<ul>
-<li><code>[LOG 01]</code> Перша цифра коду — <strong>7</strong>.</li>
-<li><code>[LOG 02]</code> Друга цифра на <strong>4</strong> менша за першу.</li>
-<li><code>[LOG 03]</code> Третя цифра дорівнює сумі першої та другої мінус <strong>1</strong>.</li>
-</ul>
-<p>Введи тризначний код, щоб розблокувати двері далі.</p>
-</section>
-<form id="lock"><label for="answer">Код дверей</label><br>
-<input id="answer" name="answer" required autocomplete="off">
-<button class="btn" type="submit">Перевірити</button></form>
-<p id="message" role="status"></p><p id="hint" hidden>Підказка: перша цифра 7, друга 7 − 4 = 3, а третя — (7 + 3) − 1.</p>
-</main><script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кімната 5 — Стара серверна</title>
+  <link rel="stylesheet" href="../shared/base.css"> <!-- залиш як у шаблоні -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="room">
+    <h1>Кімната 5: Стара серверна</h1>
+    
+    <div id="scene">
+      <p>Двері за вами зачинилися. На старому моніторі блимає курсор і напис:</p>
+      <p><strong>«Рік презентації першого iPhone мінус кількість бітів в одному байті»</strong>.</p>
+    </div>
+
+    <!-- Поле вводу та кнопка з шаблону залишаються без змін -->
+    <form id="answer-form">
+      <input type="text" id="answer-input" placeholder="Введіть код..." required>
+      <button type="submit">Відкрити</button>
+    </form>
+
+    <p id="feedback"></p>
+    <p id="hint" hidden>Підказка: 2007 мінус 8.</p>
+  </main>
+
+  <script src="../shared/app.js"></script> <!-- залиш як у шаблоні -->
+  <script src="script.js"></script>
+</body>
+</html>
