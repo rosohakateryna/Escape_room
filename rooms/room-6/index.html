@@ -20,27 +20,34 @@
       <ul>
         <li>Маршрут починається на станції <strong>Іскра</strong>.</li>
         <li>Одразу після <strong>Хвилі</strong> потяг проходить <strong>Пульс</strong>.</li>
-        <li><strong>Міст</strong> іде після <strong>Пульсу</strong>.</li>
+        <li><strong>Луна</strong> іде безпосередньо перед Хвилею.</li>
+        <li>Між Пульсом і кінцевою станцією <strong>Міст</strong> є рівно одна зупинка. Це відкрита резервна станція.</li>
       </ul>
     </section>
 
     <section aria-labelledby="board-title">
       <h2 id="board-title">Пульт маршруту</h2>
-      <p>Натисни на всі чотири станції в правильному порядку.</p>
+      <p>Обери шість зупинок із восьми. Звертай увагу на позначки біля станцій.</p>
       <div class="r6-stations">
-        <button type="button" data-station="bridge"><span aria-hidden="true">◆</span> Міст</button>
-        <button type="button" data-station="pulse"><span aria-hidden="true">✦</span> Пульс</button>
-        <button type="button" data-station="spark"><span aria-hidden="true">⚡</span> Іскра</button>
-        <button type="button" data-station="wave"><span aria-hidden="true">≈</span> Хвиля</button>
+        <button type="button" data-station="bridge" data-name="Міст" data-digit="8"><span aria-hidden="true">◆</span>Міст<small>Сигнал 8</small></button>
+        <button type="button" data-station="pulse" data-name="Пульс" data-digit="3"><span aria-hidden="true">✦</span>Пульс<small>Сигнал 3</small></button>
+        <button type="button" data-station="dusk" data-name="Сутінки" data-digit="6"><span aria-hidden="true">◐</span>Сутінки<small>Сигнал 6 · Резервна · закрита</small></button>
+        <button type="button" data-station="spark" data-name="Іскра" data-digit="1"><span aria-hidden="true">⚡</span>Іскра<small>Сигнал 1</small></button>
+        <button type="button" data-station="frost" data-name="Іній" data-digit="9"><span aria-hidden="true">❄</span>Іній<small>Сигнал 9 · Резервна · відкрита</small></button>
+        <button type="button" data-station="wave" data-name="Хвиля" data-digit="4"><span aria-hidden="true">≈</span>Хвиля<small>Сигнал 4</small></button>
+        <button type="button" data-station="dock" data-name="Депо" data-digit="2"><span aria-hidden="true">▤</span>Депо<small>Сигнал 2 · Службова</small></button>
+        <button type="button" data-station="echo" data-name="Луна" data-digit="7"><span aria-hidden="true">◉</span>Луна<small>Сигнал 7</small></button>
       </div>
 
       <p id="route" class="r6-route" aria-live="polite">Маршрут ще порожній.</p>
+      <label for="code">Код відправлення — сигнали 2-ї, 4-ї та 6-ї зупинок маршруту</label>
+      <input id="code" type="text" inputmode="numeric" maxlength="3" autocomplete="off">
       <div class="r6-actions">
-        <button type="button" id="check" disabled>Перевірити маршрут</button>
+        <button type="button" id="check" disabled>Перевірити маршрут і код</button>
         <button type="button" id="reset">Почати спочатку</button>
       </div>
       <p id="message" role="status"></p>
-      <p id="hint" class="r6-log" hidden>Підказка. Іскра вже займає перше місце. Хвиля та Пульс ідуть парою, а для Мосту потрібне місце після цієї пари.</p>
+      <p id="hint" class="r6-log" hidden>Підказка. Склади блок «Луна → Хвиля → Пульс». Після Пульсу залиш місце для відкритої резервної станції та кінцевої. Для коду рахуй місця в зібраному маршруті.</p>
       <a id="next" class="r6-next" href="../room-7/index.html" hidden>Відчинити двері до кімнати 7 →</a>
     </section>
   </main>

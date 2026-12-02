@@ -6,7 +6,8 @@ const message = document.getElementById("message");
 const hint = document.getElementById("hint");
 const next = document.getElementById("next");
 
-const correctRoute = ["spark", "wave", "pulse", "bridge"];
+const code = document.getElementById("code");
+const correctRoute = ["spark", "echo", "wave", "pulse", "frost", "bridge"];
 let selected = [];
 let attempts = 0;
 
@@ -14,10 +15,13 @@ let attempts = 0;
 for (const station of stations) {
   station.addEventListener("click", () => {
     selected.push(station);
-    station.disabled = true;
-    route.textContent = selected.map(button => button.lastChild.textContent.trim()).join(" → ");
-    check.disabled = selected.length !== stations.length;
-    (check.disabled ? stations.find(button => !button.disabled) : check).focus();
+    const complete = selected.length === correctRoute.length;
+    for (const button of stations) {
+      button.disabled = complete || selected.includes(button);
+    }
+    route.textContent = selected.map(button => button.dataset.name).join(" → ");
+    check.disabled = !complete;
+    (complete ? code : stations.find(button => !button.disabled)).focus();
   });
 }
 
@@ -31,25 +35,41 @@ function clearRoute() {
 
 reset.addEventListener("click", () => {
   clearRoute();
+  code.value = "";
   message.textContent = "";
   stations[0].focus();
 });
 
 check.addEventListener("click", () => {
   const isCorrect = correctRoute.every((id, index) => selected[index]?.dataset.station === id);
-  if (isCorrect) {
+  if (!/^\d{3}$/.test(code.value)) {
+    message.textContent = "Введи три цифри коду відправлення.";
+    code.focus();
+    return;
+  }
+
+  const enteredRouteCode = [1, 3, 5].map(index => selected[index].dataset.digit).join("");
+  if (isCorrect && code.value === enteredRouteCode) {
     message.textContent = "Маршрут відновлено! Потяг вирушає, двері до архіву відкрито.";
     next.hidden = false;
     check.disabled = true;
     reset.disabled = true;
+    code.readOnly = true;
     hint.hidden = true;
     next.focus();
     return;
   }
 
   attempts += 1;
-  clearRoute();
-  message.textContent = "Потяг не рушив. Звір порядок станцій із записом диспетчера.";
   hint.hidden = attempts < 3;
+  if (isCorrect) {
+    message.textContent = "Маршрут правильний. Звір сигнали на парних зупинках.";
+    code.focus();
+    return;
+  }
+
+  clearRoute();
+  code.value = "";
+  message.textContent = "Потяг не рушив. Звір маршрут із записом диспетчера.";
   stations[0].focus();
 });

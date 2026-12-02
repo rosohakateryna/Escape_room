@@ -52,3 +52,6 @@ button:disabled { opacity: .76; cursor: default; }
 button:focus-visible, a:focus-visible { outline: 3px solid #ffda70; outline-offset: 4px; }
 .r6-next:not([hidden]) { display: inline-block; }
 #message { color: #ffda70; min-height: 1.55em; }
+
+.r6-stations small { display: block; margin-top: .35rem; color: #f0f7ff; }
+#code { display: block; width: 6rem; margin: .5rem 0 1rem; border-radius: .5rem; padding: .5rem; font: inherit; }
