@@ -26,48 +26,65 @@
     <section id="scene" class="concrete-panel">
       <div class="moss-hang-left" aria-hidden="true"></div>
       <p class="story">
-        На занедбаній станції серед моху та світлячків на стіні видряпано шифр із <strong>4 цифр</strong>.
-        Розгадай кожен рядок ребуса по порядку й введи код нижче, щоб пройти в <strong>Кімнату № 5</strong>.
+        Уважно прочитай архівний документ про станцію «Смарагдова», а потім звір його зі словами трьох чергових.
+        <strong>Тільки один із чергових каже правду</strong> — саме його код відчинить прохід у <strong>Кімнату № 5</strong>.
       </p>
 
-      <div class="rebus-box">
-        <div class="rebus-title">🧩 РЕБУС НА СТІНІ ПЕРОНУ</div>
+      <!-- Архівний документ станції -->
+      <article class="archive-doc">
+        <div class="doc-header">📄 АРХІВНИЙ ДОКУМЕНТ СТАНЦІЇ «СМАРАГДОВА»</div>
+        <ul class="doc-list">
+          <li>Станція дуже стара й занедбана: бетонні стіни брудні та густо вкриті зеленим мохом.</li>
+          <li>У сирих кутках тунелю постійно повзають жуки та літають світлячки.</li>
+          <li>Останній пасажирський потяг відправився зі станції рівно о <strong>23:30</strong>, після чого рух зупинили.</li>
+        </ul>
+      </article>
 
-        <div class="rebus-grid">
-          <div class="rebus-item">
-            <span class="rebus-badge">1-ША ЦИФРА</span>
-            <p class="rebus-eq">🚇 + 🚇 + 🚇 = 18</p>
-            <span class="rebus-sub">Чому дорівнює один 🚇?</span>
-          </div>
+      <!-- Три чергові -->
+      <div class="guards-section">
+        <div class="guards-title">🗣️ ПОКАЗАННЯ ЧЕРГОВИХ</div>
 
-          <div class="rebus-item">
-            <span class="rebus-badge">2-ГА ЦИФРА</span>
-            <p class="rebus-eq">10 − 8 = ?</p>
-            <span class="rebus-sub">Скільки колій лишилось?</span>
-          </div>
+        <div class="guards-grid">
+          <article class="guard-card">
+            <div class="guard-top">
+              <span class="guard-name">Черговий № 1</span>
+              <span class="guard-code">КОД: 4190</span>
+            </div>
+            <p class="guard-quote">
+              «Я добре пам’ятаю той вечір: останній потяг відправився зі станції рівно о 21:00. Беріть мій код!»
+            </p>
+          </article>
 
-          <div class="rebus-item">
-            <span class="rebus-badge">3-ТЯ ЦИФРА</span>
-            <p class="rebus-eq">3 × 3 = ?</p>
-            <span class="rebus-sub">Три гілки по три станції</span>
-          </div>
+          <article class="guard-card">
+            <div class="guard-top">
+              <span class="guard-name">Черговий № 2</span>
+              <span class="guard-code">КОД: 8325</span>
+            </div>
+            <p class="guard-quote">
+              «На нашій станції завжди було ідеально чисто, стіни сухі й без жодного моху. Мій код точно підійде.»
+            </p>
+          </article>
 
-          <div class="rebus-item">
-            <span class="rebus-badge">4-ТА ЦИФРА</span>
-            <p class="rebus-eq">12 ÷ 3 = ?</p>
-            <span class="rebus-sub">Ділимо порівну на трьох</span>
-          </div>
+          <article class="guard-card">
+            <div class="guard-top">
+              <span class="guard-name">Черговий № 3</span>
+              <span class="guard-code">КОД: 6492</span>
+            </div>
+            <p class="guard-quote">
+              «Станція стара й брудна, скрізь росте мох, а в тунелі повзають жуки. Вводьте мій код — не помилитесь.»
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
     <form id="answer-form" class="access-panel">
-      <label for="answer-input">🔐 Введи 4-значний код для переходу в Кімнату № 5:</label>
+      <label for="answer-input">🔐 Введи код правдивого чергового для переходу в Кімнату № 5:</label>
       <div class="input-row">
         <input
           id="answer-input"
           type="text"
-          placeholder="Введіть 4 цифри..."
+          placeholder="Введіть 4-значний код..."
           autocomplete="off"
           required
         />
@@ -77,7 +94,7 @@
 
     <p id="message" aria-live="polite"></p>
     <p id="hint" hidden>
-      💡 Підказка: 18 ÷ 3 = <strong>6</strong>, 10 − 8 = <strong>2</strong>, 3 × 3 = <strong>9</strong>, 12 ÷ 3 = <strong>4</strong>. Правильний код: <strong>6294</strong>.
+      💡 Підказка: Черговий № 1 бреше про час потяга (було 23:30, а не 21:00). Черговий № 2 бреше про чистоту станції. Правду каже <strong>Черговий № 3</strong> — його код <strong>6492</strong>.
     </p>
   </main>
 
