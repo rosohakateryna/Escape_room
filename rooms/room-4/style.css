@@ -129,32 +129,8 @@ h1 {
 }
 
 .story {
-  margin-top: 0;
+  margin: 0 0 16px;
   color: #cbd6cf;
-}
-
-.log-note {
-  background: #232925;
-  border-left: 4px solid #59986d;
-  border-radius: 8px;
-  padding: 12px 14px;
-  margin: 14px 0 18px;
-  font-size: 0.95rem;
-}
-
-.note-pin {
-  font-weight: 700;
-  color: #9be0b0;
-  margin-bottom: 6px;
-}
-
-.log-note ul {
-  margin: 0;
-  padding-left: 18px;
-}
-
-.log-note li {
-  margin-bottom: 4px;
 }
 
 .control-board {
@@ -214,9 +190,8 @@ h1 {
   box-shadow: 0 0 14px rgba(87, 184, 121, 0.22);
 }
 
-.sys-card.locked-off {
-  border-color: #5e4b3c;
-  background: #262320;
+.sys-card.preset-card {
+  border-color: #566e5e;
 }
 
 .led {
