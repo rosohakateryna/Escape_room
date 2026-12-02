@@ -10,9 +10,9 @@ const message = document.getElementById("message");
 const hint = document.getElementById("hint");
 
 const state = {
-  vent: false,
-  pump: false,
   light: false,
+  gen: false,
+  vent: false,
   radio: false
 };
 
@@ -21,19 +21,19 @@ let wrongAttempts = 0;
 function updateDisplay() {
   if (!terminalDisplay) return;
 
-  if (state.pump) {
-    terminalDisplay.textContent = "ПОМИЛКА: НАСОС УВІМКНЕНО! ВИМКНИ ЙОГО";
+  if (state.vent) {
+    terminalDisplay.textContent = "УВАГА: ВЕНТИЛЯЦІЯ УВІМКНЕНА — ВИМКНИ ЇЇ";
     terminalDisplay.className = "terminal-screen error";
     return;
   }
 
-  const onCount = [state.vent, state.light, state.radio].filter(Boolean).length;
+  const onCount = [state.light, state.gen, state.radio].filter(Boolean).length;
 
   if (onCount === 3) {
-    terminalDisplay.textContent = `УСІ СИСТЕМИ УВІМКНЕНО · КОД: ${correctCode}`;
+    terminalDisplay.textContent = `УСІ СИСТЕМИ ГОТОВІ · КОД: ${correctCode}`;
     terminalDisplay.className = "terminal-screen ready";
   } else {
-    terminalDisplay.textContent = `УВІМКНЕНО СИСТЕМ: ${onCount} З 3 · НАСОС ВИМКНЕНО`;
+    terminalDisplay.textContent = `УВІМКНЕНО: ${onCount} З 3 · ВЕНТИЛЯЦІЯ ВИМКНЕНА`;
     terminalDisplay.className = "terminal-screen";
   }
 }
@@ -55,9 +55,9 @@ cards.forEach((card) => {
       stateEl.textContent = isOn ? "УВІМК" : "ВИМК";
     }
 
-    // У насоса цифра 4 завжди видна; у решти з'являється при УВІМК
+    // У Вентиляції цифра 9 видна завжди; у решти з'являється при УВІМК
     const digitEl = card.querySelector(".card-digit");
-    if (digitEl && key !== "pump") {
+    if (digitEl && key !== "vent") {
       digitEl.textContent = isOn ? digit : "?";
     }
 
