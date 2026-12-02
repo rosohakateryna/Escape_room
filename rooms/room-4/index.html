@@ -9,7 +9,7 @@
 <body>
   <div class="fireflies" aria-hidden="true">
     <span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span>
   </div>
 
   <main class="station-wrapper">
@@ -19,61 +19,51 @@
     </svg>
 
     <header class="station-header">
-      <div class="badge">🚇 РІВЕНЬ -4 · ТУНЕЛЬНА ДИСПЕТЧЕРСЬКА</div>
+      <div class="badge">🚇 РІВЕНЬ -4 · СТАНЦІЯ-ПРИВИД «СМАРАГДОВА»</div>
       <h1>Кімната № 4 — Станція-привид «Смарагдова»</h1>
     </header>
 
     <section id="scene" class="concrete-panel">
       <div class="moss-hang-left" aria-hidden="true"></div>
       <p class="story">
-        Натискай на картки пульта: увімкни <strong>Світло</strong>, <strong>Генератор</strong> та <strong>Зв’язок</strong>,
-        а <strong>Вентиляцію</strong> залиш вимкненою. Склади код з цифр на картках по порядку.
+        Натискай на об’єкти з білою обводкою, щоб побачити цифри коду по порядку:
+        <strong>1. Люк</strong> (знизу зліва) → <strong>2. Мох</strong> (справа) → <strong>3. Провід</strong> (зверху) → <strong>4. Букашка</strong>.
       </p>
 
-      <div class="control-board">
-        <div class="board-title">⚡ ПУЛЬТ КЕРУВАННЯ — ТИСНИ КАРТКИ</div>
+      <!-- Поле пошуку об'єктів з білою обводкою -->
+      <div class="room-stage">
+        <!-- 3. Провід (зверху) -> 1 -->
+        <button type="button" class="obj-btn obj-wire" data-order="3" data-digit="1" aria-pressed="false">
+          <span class="wire-line" aria-hidden="true"></span>
+          <span class="obj-title">🔌 Провід</span>
+          <span class="obj-num">?</span>
+        </button>
 
-        <div class="cards-grid">
-          <!-- 1. Світло: при натисканні вмикається і показує 7 -->
-          <button type="button" class="sys-card" data-key="light" data-digit="7" aria-pressed="false">
-            <span class="led"></span>
-            <span class="card-icon">💡</span>
-            <span class="card-name">Світло</span>
-            <span class="card-state">ВИМК</span>
-            <span class="card-digit">?</span>
+        <div class="middle-row">
+          <!-- 4. Букашка (нерухома кнопка) -> 0 -->
+          <button type="button" class="obj-btn obj-bug" data-order="4" data-digit="0" aria-pressed="false">
+            <span class="obj-title">🪲 Букашка</span>
+            <span class="obj-num">?</span>
           </button>
 
-          <!-- 2. Генератор: при натисканні вмикається і показує 4 -->
-          <button type="button" class="sys-card" data-key="gen" data-digit="4" aria-pressed="false">
-            <span class="led"></span>
-            <span class="card-icon">⚡</span>
-            <span class="card-name">Генератор</span>
-            <span class="card-state">ВИМК</span>
-            <span class="card-digit">?</span>
-          </button>
-
-          <!-- 3. Вентиляція: залишається вимкненою, цифра 9 видна одразу -->
-          <button type="button" class="sys-card preset-card" data-key="vent" data-digit="9" aria-pressed="false">
-            <span class="led"></span>
-            <span class="card-icon">🌀</span>
-            <span class="card-name">Вентиляція</span>
-            <span class="card-state">ВИМК</span>
-            <span class="card-digit shown">9</span>
-          </button>
-
-          <!-- 4. Зв'язок: при натисканні вмикається і показує 2 -->
-          <button type="button" class="sys-card" data-key="radio" data-digit="2" aria-pressed="false">
-            <span class="led"></span>
-            <span class="card-icon">📻</span>
-            <span class="card-name">Зв’язок</span>
-            <span class="card-state">ВИМК</span>
-            <span class="card-digit">?</span>
+          <!-- 2. Мох (справа) -> 7 -->
+          <button type="button" class="obj-btn obj-moss" data-order="2" data-digit="7" aria-pressed="false">
+            <span class="obj-title">🌿 Мох</span>
+            <span class="obj-num">?</span>
           </button>
         </div>
 
-        <div id="terminal-display" class="terminal-screen">
-          УВІМКНЕНО: 0 З 3 · ВЕНТИЛЯЦІЯ ВИМКНЕНА
+        <div class="bottom-row">
+          <!-- 1. Люк (знизу зліва) -> 5 -->
+          <button type="button" class="obj-btn obj-hatch" data-order="1" data-digit="5" aria-pressed="false">
+            <span class="obj-title">🕳️ Люк</span>
+            <span class="obj-num">?</span>
+          </button>
         </div>
+      </div>
+
+      <div id="code-tracker" class="code-tracker">
+        Відкрито цифр: <strong id="opened-count">0 / 4</strong> · Код: <strong id="assembled-code">----</strong>
       </div>
     </section>
 
@@ -93,7 +83,7 @@
 
     <p id="message" aria-live="polite"></p>
     <p id="hint" hidden>
-      💡 Підказка: увімкни «Світло» (7), «Генератор» (4) і «Зв’язок» (2), а «Вентиляцію» (9) залиш вимкненою. Введи код <strong>7492</strong>.
+      💡 Підказка: натисни 4 кнопки з білою обводкою — Люк (5), Мох (7), Провід (1), Букашка (0). Разом вийде код <strong>5710</strong>.
     </p>
   </main>
 
