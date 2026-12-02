@@ -39,6 +39,7 @@ body {
 .fireflies span:nth-child(5) { top: 45%; left: 48%; animation-delay: 2s; }
 .fireflies span:nth-child(6) { top: 12%; left: 64%; animation-delay: 5.5s; }
 .fireflies span:nth-child(7) { top: 82%; left: 38%; animation-delay: 1s; animation-duration: 12s; }
+.fireflies span:nth-child(8) { top: 52%; left: 90%; animation-delay: 6s; }
 
 @keyframes fly {
   0%, 100% {
@@ -132,119 +133,62 @@ h1 {
   color: #cbd6cf;
 }
 
-/* Сцена з об'єктами */
-.room-stage {
-  background: #111613;
-  border: 1px solid #2e3d34;
+.rebus-box {
+  background: #121614;
+  border: 1px solid #34423a;
   border-radius: 10px;
   padding: 14px;
-  margin-bottom: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
 }
 
-.middle-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.bottom-row {
-  display: flex;
-  justify-content: flex-start;
-}
-
-/* Кнопки-об'єкти з чіткою білою обводкою */
-.obj-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 16px;
-  border-radius: 10px;
-  border: 2px solid #ffffff;
-  background: #1f2923;
-  color: #ffffff;
-  font-size: 0.95rem;
+.rebus-title {
+  font-size: 0.85rem;
   font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.14), 0 6px 14px rgba(0, 0, 0, 0.45);
-  transition: transform 0.12s ease, background 0.2s ease, box-shadow 0.2s ease;
+  letter-spacing: 0.05em;
+  color: #8ab899;
+  margin-bottom: 12px;
 }
 
-.obj-btn:hover {
-  background: #2b3a31;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28), 0 8px 18px rgba(0, 0, 0, 0.55);
+.rebus-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
 }
 
-.obj-btn:active {
-  transform: scale(0.97);
+@media (max-width: 500px) {
+  .rebus-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-.obj-btn.found {
-  background: #1b3b28;
-  box-shadow: 0 0 0 2px #7cffaa, 0 0 16px rgba(124, 255, 170, 0.35);
+.rebus-item {
+  background: #1d2420;
+  border: 1px solid #35453c;
+  border-radius: 10px;
+  padding: 14px;
 }
 
-.obj-wire {
-  align-self: center;
-  position: relative;
-  margin-top: 12px;
-}
-
-.wire-line {
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 3px;
-  height: 14px;
-  background: #ffffff;
-  border-radius: 2px;
-}
-
-.obj-moss {
-  margin-left: auto;
-  background: #233b2b;
-}
-
-.obj-bug {
-  background: #1d2922;
-}
-
-.obj-hatch {
-  background: #1c2420;
-}
-
-.obj-num {
-  min-width: 28px;
+.rebus-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #9be0b0;
+  background: #172b1f;
   padding: 2px 8px;
-  border-radius: 6px;
-  background: #0d120f;
-  border: 1px solid #ffffff;
-  color: #ffffff;
+  border-radius: 5px;
+  margin-bottom: 8px;
+}
+
+.rebus-eq {
+  margin: 0 0 6px;
   font-family: "Courier New", Courier, monospace;
-  font-size: 1.05rem;
+  font-size: 1.2rem;
   font-weight: 800;
-  text-align: center;
+  color: #ffffff;
 }
 
-.obj-btn.found .obj-num {
-  background: #295c3d;
-  color: #8cffb3;
-}
-
-.code-tracker {
-  padding: 10px 14px;
-  border-radius: 8px;
-  background: #0d120f;
-  border: 1px solid #2b3b31;
-  font-family: "Courier New", Courier, monospace;
-  font-size: 0.95rem;
-  color: #b7d1c0;
-  text-align: center;
+.rebus-sub {
+  font-size: 0.82rem;
+  color: #9fb3a6;
 }
 
 .access-panel {
