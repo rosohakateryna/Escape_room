@@ -185,57 +185,38 @@ h1 {
   }
 }
 
-.flip-card {
-  position: relative;
-  height: 146px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  perspective: 900px;
-}
-
-.flip-inner {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  transform-style: preserve-3d;
-}
-
-.flip-card.flipped .flip-inner {
-  transform: rotateY(180deg);
-}
-
-.card-face {
-  position: absolute;
-  inset: 0;
+.sys-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 6px;
-  padding: 10px 8px;
-  border-radius: 10px;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.card-front {
+  padding: 14px 10px;
   background: #222825;
   border: 1px solid #3b4740;
+  border-radius: 10px;
   color: #d6e0da;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
-.flip-card:hover .card-front {
+.sys-card:hover {
   background: #2a332e;
   border-color: #567362;
 }
 
-.flip-card.active .card-front {
+.sys-card:active {
+  transform: scale(0.97);
+}
+
+.sys-card.active {
   background: #1b3626;
   border-color: #57b879;
+  box-shadow: 0 0 14px rgba(87, 184, 121, 0.22);
+}
+
+.sys-card.locked-off {
+  border-color: #5e4b3c;
+  background: #262320;
 }
 
 .led {
@@ -245,17 +226,17 @@ h1 {
   background: #4e5953;
 }
 
-.flip-card.active .led {
+.sys-card.active .led {
   background: #67f295;
   box-shadow: 0 0 8px #67f295;
 }
 
 .card-icon {
-  font-size: 1.35rem;
+  font-size: 1.4rem;
 }
 
 .card-name {
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   font-weight: 600;
   text-align: center;
 }
@@ -263,44 +244,36 @@ h1 {
 .card-state {
   font-size: 0.72rem;
   font-weight: 700;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 4px;
   background: #161a18;
-  color: #8a9990;
+  color: #93a399;
 }
 
-.flip-card.active .card-state {
+.sys-card.active .card-state {
   background: #275439;
   color: #a9f5c2;
 }
 
-.card-back {
-  background: #152b1e;
-  border: 1px solid #59c47d;
-  color: #e6fff0;
-  transform: rotateY(180deg);
-}
-
-.back-label {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: #96e3b0;
-}
-
-.back-digit {
+.card-digit {
+  margin-top: 2px;
+  min-width: 34px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #111513;
+  border: 1px solid #2e3a33;
+  color: #788a7f;
   font-family: "Courier New", Courier, monospace;
-  font-size: 2rem;
+  font-size: 1.25rem;
   font-weight: 800;
-  line-height: 1;
-  color: #79ff9e;
+  text-align: center;
 }
 
-.back-note {
-  font-size: 0.64rem;
-  color: #a4c9b1;
-  text-align: center;
-  line-height: 1.2;
+.sys-card.active .card-digit,
+.card-digit.shown {
+  background: #244d34;
+  border-color: #5cc480;
+  color: #82ffaa;
 }
 
 .terminal-screen {
