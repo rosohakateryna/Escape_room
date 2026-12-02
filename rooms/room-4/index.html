@@ -26,54 +26,23 @@
     <section id="scene" class="concrete-panel">
       <div class="moss-hang-left" aria-hidden="true"></div>
       <p class="story">
-        Натисни на картки пульта керування, щоб увімкнути потрібні системи й побачити цифри коду.
+        Натисни на картки, щоб увімкнути або вимкнути потрібні системи та скласти код з їхніх цифр.
       </p>
 
       <div class="log-note">
-        <div class="note-pin">📌 Правило чергового:</div>
+        <div class="note-pin">📌 Умова:</div>
         <ul>
-          <li>Увімкни <strong>Вентиляцію</strong>, <strong>Світло</strong> та <strong>Зв’язок</strong>.</li>
-          <li><strong>Насос тунелю</strong> залиш вимкненим.</li>
+          <li>Увімкни <strong>Світло</strong>, <strong>Генератор</strong> та <strong>Зв’язок</strong>.</li>
+          <li><strong>Вентиляцію</strong> залиш вимкненою.</li>
+          <li>Візьми цифри з увімкнених карток по порядку і введи код нижче.</li>
         </ul>
       </div>
 
       <div class="control-board">
-        <div class="board-title">⚡ ПУЛЬТ КЕРУВАННЯ — ТИСНИ КАРТКИ</div>
+        <div class="board-title">⚡ КАРТКИ СИСТЕМ</div>
 
         <div class="cards-grid">
-          <button type="button" class="flip-card" data-key="vent" data-digit="7" aria-pressed="false">
-            <span class="flip-inner">
-              <span class="card-face card-front">
-                <span class="led"></span>
-                <span class="card-icon">🌀</span>
-                <span class="card-name">Вентиляція</span>
-                <span class="card-state">ВИМК</span>
-              </span>
-              <span class="card-face card-back">
-                <span class="back-label">ЦИФРА 1</span>
-                <span class="back-digit">7</span>
-                <span class="back-note">натисни ще раз, щоб повернути</span>
-              </span>
-            </span>
-          </button>
-
-          <button type="button" class="flip-card" data-key="pump" data-digit="4" aria-pressed="false">
-            <span class="flip-inner">
-              <span class="card-face card-front">
-                <span class="led"></span>
-                <span class="card-icon">💧</span>
-                <span class="card-name">Насос тунелю</span>
-                <span class="card-state">ВИМК</span>
-              </span>
-              <span class="card-face card-back">
-                <span class="back-label">ЦИФРА 2</span>
-                <span class="back-digit">4</span>
-                <span class="back-note">натисни ще раз, щоб повернути</span>
-              </span>
-            </span>
-          </button>
-
-          <button type="button" class="flip-card" data-key="light" data-digit="9" aria-pressed="false">
+          <button type="button" class="flip-card" data-key="light" data-digit="7" aria-pressed="false">
             <span class="flip-inner">
               <span class="card-face card-front">
                 <span class="led"></span>
@@ -82,9 +51,41 @@
                 <span class="card-state">ВИМК</span>
               </span>
               <span class="card-face card-back">
-                <span class="back-label">ЦИФРА 3</span>
+                <span class="back-label">УВІМК</span>
+                <span class="back-digit">7</span>
+                <span class="back-note">натисни ще раз, щоб вимкнути</span>
+              </span>
+            </span>
+          </button>
+
+          <button type="button" class="flip-card" data-key="gen" data-digit="4" aria-pressed="false">
+            <span class="flip-inner">
+              <span class="card-face card-front">
+                <span class="led"></span>
+                <span class="card-icon">⚡</span>
+                <span class="card-name">Генератор</span>
+                <span class="card-state">ВИМК</span>
+              </span>
+              <span class="card-face card-back">
+                <span class="back-label">УВІМК</span>
+                <span class="back-digit">4</span>
+                <span class="back-note">натисни ще раз, щоб вимкнути</span>
+              </span>
+            </span>
+          </button>
+
+          <button type="button" class="flip-card" data-key="vent" data-digit="9" aria-pressed="false">
+            <span class="flip-inner">
+              <span class="card-face card-front">
+                <span class="led"></span>
+                <span class="card-icon">🌀</span>
+                <span class="card-name">Вентиляція</span>
+                <span class="card-state">ВИМК</span>
+              </span>
+              <span class="card-face card-back">
+                <span class="back-label">УВІМК</span>
                 <span class="back-digit">9</span>
-                <span class="back-note">натисни ще раз, щоб повернути</span>
+                <span class="back-note">натисни ще раз, щоб вимкнути</span>
               </span>
             </span>
           </button>
@@ -98,16 +99,16 @@
                 <span class="card-state">ВИМК</span>
               </span>
               <span class="card-face card-back">
-                <span class="back-label">ЦИФРА 4</span>
+                <span class="back-label">УВІМК</span>
                 <span class="back-digit">2</span>
-                <span class="back-note">натисни ще раз, щоб повернути</span>
+                <span class="back-note">натисни ще раз, щоб вимкнути</span>
               </span>
             </span>
           </button>
         </div>
 
         <div id="terminal-display" class="terminal-screen">
-          СТАТУС: ОЧІКУВАННЯ КОМАНД ПУЛЬТА
+          УВІМКНЕНО СИСТЕМ: 0 З 4
         </div>
       </div>
     </section>
@@ -128,7 +129,7 @@
 
     <p id="message" aria-live="polite"></p>
     <p id="hint" hidden>
-      💡 Підказка: увімкни картки «Вентиляція», «Світло» та «Зв’язок» (а «Насос тунелю» залиш вимкненим). Код переходу: <strong>7492</strong>.
+      💡 Підказка: увімкни картки «Світло» (7), «Генератор» (4) і «Зв’язок» (2), а «Вентиляцію» залиш вимкненою. Код: <strong>742</strong>.
     </p>
   </main>
 
