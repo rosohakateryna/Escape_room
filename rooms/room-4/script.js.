@@ -1,8 +1,8 @@
 const number = 4;
 const next = "../room-5/index.html";
-const correctCode = "742";
+const correctCode = "7492";
 
-const cards = document.querySelectorAll(".flip-card");
+const cards = document.querySelectorAll(".sys-card");
 const terminalDisplay = document.getElementById("terminal-display");
 const form = document.getElementById("answer-form");
 const input = document.getElementById("answer-input");
@@ -10,52 +10,58 @@ const message = document.getElementById("message");
 const hint = document.getElementById("hint");
 
 const state = {
-  light: false,
-  gen: false,
   vent: false,
+  pump: false,
+  light: false,
   radio: false
 };
 
 let wrongAttempts = 0;
 
-function updateStatus() {
+function updateDisplay() {
   if (!terminalDisplay) return;
 
-  if (state.vent) {
-    terminalDisplay.textContent = "ВЕНТИЛЯЦІЯ УВІМКНЕНА — ВИМКНИ ЇЇ";
+  if (state.pump) {
+    terminalDisplay.textContent = "ПОМИЛКА: НАСОС УВІМКНЕНО! ВИМКНИ ЙОГО";
     terminalDisplay.className = "terminal-screen error";
     return;
   }
 
-  if (state.light && state.gen && state.radio) {
-    terminalDisplay.textContent = `ГОТОВО · КОД: ${correctCode}`;
-    terminalDisplay.className = "terminal-screen ready";
-    return;
-  }
+  const onCount = [state.vent, state.light, state.radio].filter(Boolean).length;
 
-  const onCount = Object.values(state).filter(Boolean).length;
-  terminalDisplay.textContent = `УВІМКНЕНО СИСТЕМ: ${onCount} З 4`;
-  terminalDisplay.className = "terminal-screen";
+  if (onCount === 3) {
+    terminalDisplay.textContent = `УСІ СИСТЕМИ УВІМКНЕНО · КОД: ${correctCode}`;
+    terminalDisplay.className = "terminal-screen ready";
+  } else {
+    terminalDisplay.textContent = `УВІМКНЕНО СИСТЕМ: ${onCount} З 3 · НАСОС ВИМКНЕНО`;
+    terminalDisplay.className = "terminal-screen";
+  }
 }
 
 cards.forEach((card) => {
   card.addEventListener("click", () => {
     const key = card.dataset.key;
+    const digit = card.dataset.digit;
     if (!key || !(key in state)) return;
 
     state[key] = !state[key];
     const isOn = state[key];
 
     card.classList.toggle("active", isOn);
-    card.classList.toggle("flipped", isOn);
     card.setAttribute("aria-pressed", String(isOn));
 
-    const label = card.querySelector(".card-state");
-    if (label) {
-      label.textContent = isOn ? "УВІМК" : "ВИМК";
+    const stateEl = card.querySelector(".card-state");
+    if (stateEl) {
+      stateEl.textContent = isOn ? "УВІМК" : "ВИМК";
     }
 
-    updateStatus();
+    // У насоса цифра 4 завжди видна; у решти з'являється при УВІМК
+    const digitEl = card.querySelector(".card-digit");
+    if (digitEl && key !== "pump") {
+      digitEl.textContent = isOn ? digit : "?";
+    }
+
+    updateDisplay();
   });
 });
 
@@ -86,4 +92,4 @@ if (form && input) {
   });
 }
 
-updateStatus();
+updateDisplay();
