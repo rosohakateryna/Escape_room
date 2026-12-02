@@ -1,0 +1,54 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #f0f7ff;
+  background: radial-gradient(ellipse at top right, #263572, #10162d 60%);
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+.r6-room {
+  width: min(100% - 2rem, 50rem);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 4rem) 0;
+}
+h1 { font-size: clamp(2.4rem, 8vw, 5rem); line-height: 1.05; margin: .2em 0; }
+h2 { margin: 0 0 .25em; }
+p { margin: .6rem 0 1rem; }
+.r6-label { color: #73f9de; font-weight: 800; }
+.r6-log {
+  background: #1b274b;
+  border-inline-start: .3rem solid #73f9de;
+  border-radius: .8rem;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+}
+.r6-log ul { margin: .5rem 0 0; padding-inline-start: 1.25rem; }
+.r6-stations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .75rem;
+}
+button, .r6-next {
+  font: inherit;
+  font-weight: 750;
+  padding: .65rem 1rem;
+  border: 2px solid transparent;
+  border-radius: .75rem;
+  cursor: pointer;
+}
+.r6-stations button {
+  min-height: 5.5rem;
+  background: #283b70;
+  color: #fff;
+  border-color: #829bf5;
+}
+.r6-stations span { display: block; color: #ffda70; font-size: 1.45rem; }
+.r6-stations button:disabled { border-color: #73f9de; background: #17463f; }
+.r6-route { padding: .9rem; background: #10162d; border-radius: .75rem; }
+.r6-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+#check, .r6-next { background: #73f9de; color: #102923; }
+#reset { background: #283b70; color: #fff; }
+button:disabled { opacity: .76; cursor: default; }
+button:focus-visible, a:focus-visible { outline: 3px solid #ffda70; outline-offset: 4px; }
+.r6-next:not([hidden]) { display: inline-block; }
+#message { color: #ffda70; min-height: 1.55em; }

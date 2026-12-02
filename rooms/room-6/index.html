@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кімната 6 — Останній потяг</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="r6-room">
+    <header>
+      <p class="r6-label">Кімната 06 · Диспетчерська метро</p>
+      <h1>Останній потяг</h1>
+      <p>Після збою автоматика втратила маршрут. На платформі чекає останній потяг. Віднови порядок станцій за записом диспетчера, щоб відкрити шлях до архіву.</p>
+    </header>
+
+    <section class="r6-log" aria-labelledby="log-title">
+      <h2 id="log-title">Запис диспетчера</h2>
+      <ul>
+        <li>Маршрут починається на станції <strong>Іскра</strong>.</li>
+        <li>Одразу після <strong>Хвилі</strong> потяг проходить <strong>Пульс</strong>.</li>
+        <li><strong>Міст</strong> іде після <strong>Пульсу</strong>.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="board-title">
+      <h2 id="board-title">Пульт маршруту</h2>
+      <p>Натисни на всі чотири станції в правильному порядку.</p>
+      <div class="r6-stations">
+        <button type="button" data-station="bridge"><span aria-hidden="true">◆</span> Міст</button>
+        <button type="button" data-station="pulse"><span aria-hidden="true">✦</span> Пульс</button>
+        <button type="button" data-station="spark"><span aria-hidden="true">⚡</span> Іскра</button>
+        <button type="button" data-station="wave"><span aria-hidden="true">≈</span> Хвиля</button>
+      </div>
+
+      <p id="route" class="r6-route" aria-live="polite">Маршрут ще порожній.</p>
+      <div class="r6-actions">
+        <button type="button" id="check" disabled>Перевірити маршрут</button>
+        <button type="button" id="reset">Почати спочатку</button>
+      </div>
+      <p id="message" role="status"></p>
+      <p id="hint" class="r6-log" hidden>Підказка. Іскра вже займає перше місце. Хвиля та Пульс ідуть парою, а для Мосту потрібне місце після цієї пари.</p>
+      <a id="next" class="r6-next" href="../room-7/index.html" hidden>Відчинити двері до кімнати 7 →</a>
+    </section>
+  </main>
+</body>
+</html>
