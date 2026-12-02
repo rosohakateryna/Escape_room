@@ -3,34 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Кімната № 4 — Станція-привид «Глибинна»</title>
+  <title>Кімната № 4 — Занедбане депо «Смарагдова»</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="room">
-    <h1>Кімната № 4 — Станція-привид «Глибинна»</h1>
+  <!-- Атмосферні літаючі мошки / спори -->
+  <div class="fireflies" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
 
-    <section id="scene">
-      <p>Ви спустилися на платформу занедбаної станції метро. На старому табло прибуття блимають чотири вагони й час до відправлення:</p>
-      <ul>
-        <li><strong>Вагон № 1:</strong> 08:45 — літера <strong>Т</strong></li>
-        <li><strong>Вагон № 2:</strong> 08:15 — літера <strong>М</strong></li>
-        <li><strong>Вагон № 3:</strong> 09:00 — літера <strong>Р</strong></li>
-        <li><strong>Вагон № 4:</strong> 08:30 — літера <strong>Е</strong></li>
-      </ul>
-      <p>Введіть код із <strong>чотирьох літер</strong> у порядку зростання часу (від найранішого до найпізнішого), щоб запустити потяг.</p>
-    </section>
+  <main class="station-wrapper">
+    <!-- Декоративний мох зверху контейнера -->
+    <svg class="moss-top" viewBox="0 0 600 48" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,0 L600,0 L600,14 C585,28 575,10 560,22 C545,35 535,12 515,18 C495,24 485,42 470,20 C455,8 440,30 420,16 C400,6 385,38 365,22 C345,10 330,26 310,14 C290,4 275,44 255,20 C235,8 220,28 195,18 C170,10 155,34 135,16 C115,6 95,26 75,18 C55,10 40,36 20,16 C10,8 5,20 0,14 Z" fill="#2d4a36"/>
+      <path d="M0,0 L600,0 L600,8 C570,22 550,6 520,14 C490,22 475,34 450,12 C425,4 395,28 370,14 C345,4 315,20 285,12 C260,6 240,36 215,14 C190,4 160,24 130,12 C100,4 70,22 40,12 C20,6 10,16 0,8 Z" fill="#3f6649"/>
+    </svg>
 
-    <form id="answer-form">
-      <label for="answer-input">Введіть код:</label>
-      <input id="answer-input" type="text" autocomplete="off" required />
-      <button type="submit">Перевірити</button>
-    </form>
+    <header class="station-header">
+      <div class="badge">🚇 РІВЕНЬ -4 · ТУНЕЛЬНА ДИСПЕТЧЕРСЬКА</div>
+      <h1>Кімната № 4 — Станція-привид «Смарагдова»</h1>
+    </header>
 
-    <p id="message" aria-live="polite"></p>
-    <p id="hint" hidden>Впорядкуйте вагони за часом: 08:15, 08:30, 08:45, 09:00 — і прочитайте літери по черзі.</p>
-  </main>
+    <!-- Сцена і загадка -->
+    <section id="scene" class="concrete-panel">
+      <div class="moss-hang-left" aria-hidden="true"></div>
+      <p class="story">
+        Вологі бетонні стіни заросли густим мохом, а в повітрі кружляють дрібні мошки біля тьмяної аварійної лампи. 
+        Шлях до <strong>Кімнати № 5</strong> перекрито важким гермозатвором.
+      </p>
 
-  <script src="script.js"></script>
-</body>
-</html>
+      <div class="log-note">
+        <div class="note-pin">📌 Журнал чергового (запис від 1998 р.):</div>
+        <p>«Щоб подати живлення на гермозатвор і побачити код доступу на табло, дотримуйся інструкції:</p>
+        <ul>
+          <li>🟢 <strong>Вентиляція</strong> та <strong>Освітлення</strong> мають працювати разом.</li>
+          <li>🔴 <strong>Насос тунелю</strong> не вмикати — інакше виб’є пробки!</li>
+          <li>🟢 <strong>Аварійний зв’язок</strong> увімкнути в останню чергу.»</li>
+        </ul>
+      </div>
+
+      <!-- Інтерактивний пульт з кнопками -->
+      <div class="control-board">
+        <div class="board-title">⚡ ПУЛЬТ КЕРУВАННЯ ЖИВ
