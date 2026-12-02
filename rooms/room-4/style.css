@@ -62,7 +62,7 @@ body {
 .station-wrapper {
   position: relative;
   z-index: 1;
-  max-width: 720px;
+  max-width: 740px;
   margin: 0 auto;
   background: linear-gradient(180deg, #252b28 0%, #1c211f 100%);
   border: 2px solid #38463e;
@@ -133,64 +133,102 @@ h1 {
   color: #cbd6cf;
 }
 
-.rebus-box {
-  background: #121614;
-  border: 1px solid #34423a;
-  border-radius: 10px;
-  padding: 14px;
+/* Архівний документ */
+.archive-doc {
+  background: #212723;
+  border: 1px solid #3e5246;
+  border-left: 4px solid #63b57e;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
 }
 
-.rebus-title {
+.doc-header {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #9be0b0;
+  margin-bottom: 8px;
+}
+
+.doc-list {
+  margin: 0;
+  padding-left: 18px;
+  color: #dde8e1;
+}
+
+.doc-list li {
+  margin-bottom: 5px;
+}
+
+.doc-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Показання чергових */
+.guards-title {
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   color: #8ab899;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
-.rebus-grid {
+.guards-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
 }
 
-@media (max-width: 500px) {
-  .rebus-grid {
+@media (max-width: 640px) {
+  .guards-grid {
     grid-template-columns: 1fr;
   }
 }
 
-.rebus-item {
-  background: #1d2420;
-  border: 1px solid #35453c;
+.guard-card {
+  background: #121614;
+  border: 1px solid #34423a;
   border-radius: 10px;
   padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
 }
 
-.rebus-badge {
-  display: inline-block;
-  font-size: 0.7rem;
+.guard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.guard-name {
+  font-size: 0.85rem;
   font-weight: 700;
-  color: #9be0b0;
-  background: #172b1f;
+  color: #b7ccb9;
+}
+
+.guard-code {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #84f5a8;
+  background: #182e21;
+  border: 1px solid #3f6e51;
   padding: 2px 8px;
   border-radius: 5px;
-  margin-bottom: 8px;
 }
 
-.rebus-eq {
-  margin: 0 0 6px;
-  font-family: "Courier New", Courier, monospace;
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: #ffffff;
+.guard-quote {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #d6e2da;
 }
 
-.rebus-sub {
-  font-size: 0.82rem;
-  color: #9fb3a6;
-}
-
+/* Форма відповіді */
 .access-panel {
   background: #191f1c;
   border: 1px solid #323e37;
