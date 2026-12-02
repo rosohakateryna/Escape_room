@@ -1,81 +1,63 @@
 const number = 4;
 const next = "../room-5/index.html";
-const validCodes = new Set(["7492", "МЕТР", "METR"]);
-const secretCode = "7492";
+const correctCode = "3816";
 
-const switchButtons = document.querySelectorAll(".switch-btn");
-const terminalDisplay = document.getElementById("terminal-display");
+const spotButtons = document.querySelectorAll(".spot-btn");
+const foundCountEl = document.getElementById("found-count");
+const foundCodeEl = document.getElementById("found-code");
 const form = document.getElementById("answer-form");
 const input = document.getElementById("answer-input");
 const message = document.getElementById("message");
 const hint = document.getElementById("hint");
-const hintBtn = document.getElementById("hint-btn");
 
-const switches = {
-  vent: false,
-  pump: false,
-  light: false,
-  radio: false
+const collected = {
+  1: null,
+  2: null,
+  3: null,
+  4: null
 };
 
 let wrongAttempts = 0;
 
-function renderTerminal() {
-  if (!terminalDisplay) return;
+function refreshCodePreview() {
+  const digits = [collected[1], collected[2], collected[3], collected[4]];
+  const count = digits.filter((d) => d !== null).length;
 
-  if (switches.pump) {
-    terminalDisplay.textContent = "УВАГА: НАСОС УВІМКНЕНО! ВИМКНИ ЙОГО";
-    terminalDisplay.className = "terminal-screen error";
-    return;
+  if (foundCountEl) {
+    foundCountEl.textContent = `${count} / 4`;
   }
-
-  if (switches.vent && switches.light && switches.radio) {
-    terminalDisplay.textContent = `ГОТОВО! КОД ДОСТУПУ: ${secretCode}`;
-    terminalDisplay.className = "terminal-screen ready";
-    return;
+  if (foundCodeEl) {
+    foundCodeEl.textContent = digits.map((d) => (d !== null ? d : "-")).join("");
   }
-
-  const onCount = [switches.vent, switches.light, switches.radio].filter(Boolean).length;
-  terminalDisplay.textContent = `УВІМКНЕНО ПОТРІБНИХ КНОПОК: ${onCount} З 3`;
-  terminalDisplay.className = "terminal-screen";
 }
 
-switchButtons.forEach((btn) => {
+spotButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
-    const name = btn.getAttribute("data-switch");
-    if (!name || !(name in switches)) return;
+    const order = Number(btn.dataset.order);
+    const digit = btn.dataset.digit;
 
-    switches[name] = !switches[name];
-    const isOn = switches[name];
+    collected[order] = digit;
+    btn.classList.add("revealed");
 
-    btn.classList.toggle("active", isOn);
-    btn.setAttribute("aria-pressed", String(isOn));
-
-    const label = btn.querySelector(".switch-state");
-    if (label) {
-      label.textContent = isOn ? "УВІМК" : "ВИМК";
+    const valueEl = btn.querySelector(".spot-value");
+    if (valueEl) {
+      valueEl.textContent = digit;
     }
 
-    renderTerminal();
+    refreshCodePreview();
   });
 });
-
-if (hintBtn && hint) {
-  hintBtn.addEventListener("click", () => {
-    hint.hidden = false;
-  });
-}
 
 if (form && input) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const typed = input.value.trim().toUpperCase();
+    const userAnswer = input.value.trim();
 
-    if (validCodes.has(typed)) {
+    if (userAnswer === correctCode) {
       if (message) {
         message.style.color = "#74f79f";
-        message.textContent = "Код вірний! Переходимо в Кімнату № 5...";
+        message.textContent = "Код вірний! Переходимо до кімнати № 5...";
       }
       window.location.href = next;
       return;
@@ -92,5 +74,3 @@ if (form && input) {
     }
   });
 }
-
-renderTerminal();
