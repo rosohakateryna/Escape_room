@@ -1,6 +1,6 @@
 const number = 4;
 const next = "../room-5/index.html";
-const correctCode = "6294";
+const correctCode = "6492";
 
 const form = document.getElementById("answer-form");
 const input = document.getElementById("answer-input");
