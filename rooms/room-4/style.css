@@ -172,7 +172,6 @@ h1 {
   margin-bottom: 12px;
 }
 
-/* 3D картки-перевертні */
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
