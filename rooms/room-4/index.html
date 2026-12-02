@@ -7,14 +7,12 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Атмосферні літаючі мошки / спори -->
   <div class="fireflies" aria-hidden="true">
     <span></span><span></span><span></span><span></span>
     <span></span><span></span><span></span><span></span>
   </div>
 
   <main class="station-wrapper">
-    <!-- Декоративний мох зверху контейнера -->
     <svg class="moss-top" viewBox="0 0 600 48" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0,0 L600,0 L600,14 C585,28 575,10 560,22 C545,35 535,12 515,18 C495,24 485,42 470,20 C455,8 440,30 420,16 C400,6 385,38 365,22 C345,10 330,26 310,14 C290,4 275,44 255,20 C235,8 220,28 195,18 C170,10 155,34 135,16 C115,6 95,26 75,18 C55,10 40,36 20,16 C10,8 5,20 0,14 Z" fill="#2d4a36"/>
       <path d="M0,0 L600,0 L600,8 C570,22 550,6 520,14 C490,22 475,34 450,12 C425,4 395,28 370,14 C345,4 315,20 285,12 C260,6 240,36 215,14 C190,4 160,24 130,12 C100,4 70,22 40,12 C20,6 10,16 0,8 Z" fill="#3f6649"/>
@@ -25,24 +23,80 @@
       <h1>Кімната № 4 — Станція-привид «Смарагдова»</h1>
     </header>
 
-    <!-- Сцена і загадка -->
     <section id="scene" class="concrete-panel">
       <div class="moss-hang-left" aria-hidden="true"></div>
       <p class="story">
-        Вологі бетонні стіни заросли густим мохом, а в повітрі кружляють дрібні мошки біля тьмяної аварійної лампи. 
-        Шлях до <strong>Кімнати № 5</strong> перекрито важким гермозатвором.
+        Навколо мокрий бетон, мох і дрібні мошки біля тусклого світла. Щоб пройти в <strong>Кімнату № 5</strong>,
+        натисни кнопки на пульті за правилом чергового, дізнайся код і введи його нижче.
       </p>
 
       <div class="log-note">
-        <div class="note-pin">📌 Журнал чергового (запис від 1998 р.):</div>
-        <p>«Щоб подати живлення на гермозатвор і побачити код доступу на табло, дотримуйся інструкції:</p>
+        <div class="note-pin">📌 Правило чергового:</div>
         <ul>
-          <li>🟢 <strong>Вентиляція</strong> та <strong>Освітлення</strong> мають працювати разом.</li>
-          <li>🔴 <strong>Насос тунелю</strong> не вмикати — інакше виб’є пробки!</li>
-          <li>🟢 <strong>Аварійний зв’язок</strong> увімкнути в останню чергу.»</li>
+          <li>Увімкни <strong>Вентиляцію</strong>, <strong>Освітлення</strong> та <strong>Зв’язок</strong>.</li>
+          <li><strong>Насос тунелю</strong> залиш вимкненим.</li>
         </ul>
       </div>
 
-      <!-- Інтерактивний пульт з кнопками -->
       <div class="control-board">
-        <div class="board-title">⚡ ПУЛЬТ КЕРУВАННЯ ЖИВ
+        <div class="board-title">⚡ ПУЛЬТ КЕРУВАННЯ — ТИСНИ КНОПКИ</div>
+        <div class="switches-grid">
+          <button type="button" class="switch-btn" data-switch="vent" aria-pressed="false">
+            <span class="led"></span>
+            <span class="switch-icon">🌀</span>
+            <span class="switch-name">Вентиляція</span>
+            <span class="switch-state">ВИМК</span>
+          </button>
+
+          <button type="button" class="switch-btn" data-switch="pump" aria-pressed="false">
+            <span class="led"></span>
+            <span class="switch-icon">💧</span>
+            <span class="switch-name">Насос тунелю</span>
+            <span class="switch-state">ВИМК</span>
+          </button>
+
+          <button type="button" class="switch-btn" data-switch="light" aria-pressed="false">
+            <span class="led"></span>
+            <span class="switch-icon">💡</span>
+            <span class="switch-name">Освітлення</span>
+            <span class="switch-state">ВИМК</span>
+          </button>
+
+          <button type="button" class="switch-btn" data-switch="radio" aria-pressed="false">
+            <span class="led"></span>
+            <span class="switch-icon">📻</span>
+            <span class="switch-name">Зв’язок</span>
+            <span class="switch-state">ВИМК</span>
+          </button>
+        </div>
+
+        <div id="terminal-display" class="terminal-screen">
+          НАТИСНИ КНОПКИ НА ПУЛЬТІ, ЩОБ ОТРИМАТИ КОД
+        </div>
+      </div>
+    </section>
+
+    <form id="answer-form" class="access-panel">
+      <label for="answer-input">🔐 Введи код для переходу в Кімнату № 5:</label>
+      <div class="input-row">
+        <input
+          id="answer-input"
+          type="text"
+          placeholder="Наприклад: 7492 або МЕТР"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="submit-btn">Перевірити</button>
+        <button type="button" id="hint-btn" class="submit-btn">Підказка</button>
+      </div>
+    </form>
+
+    <p id="message" aria-live="polite"></p>
+    <p id="hint" hidden>
+      💡 Підказка: увімкни кнопки «Вентиляція», «Освітлення» і «Зв’язок» (а «Насос тунелю» не вмикай) — на екрані з’явиться код <strong>7492</strong>. Або введи <strong>7492</strong> чи <strong>МЕТР</strong> у поле вище.
+    </p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
