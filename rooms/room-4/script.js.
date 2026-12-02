@@ -1,6 +1,7 @@
 const number = 4;
 const next = "../room-5/index.html";
-const correctCode = "7492";
+const validCodes = new Set(["7492", "МЕТР", "METR"]);
+const secretCode = "7492";
 
 const switchButtons = document.querySelectorAll(".switch-btn");
 const terminalDisplay = document.getElementById("terminal-display");
@@ -8,8 +9,9 @@ const form = document.getElementById("answer-form");
 const input = document.getElementById("answer-input");
 const message = document.getElementById("message");
 const hint = document.getElementById("hint");
+const hintBtn = document.getElementById("hint-btn");
 
-const state = {
+const switches = {
   vent: false,
   pump: false,
   light: false,
@@ -18,58 +20,77 @@ const state = {
 
 let wrongAttempts = 0;
 
-function updateBoard() {
-  if (state.pump) {
-    terminalDisplay.textContent = "ПОМИЛКА: ПЕРЕВАНТАЖЕННЯ ВІД НАСОСА! ВИМКНІТЬ НАСОС";
+function renderTerminal() {
+  if (!terminalDisplay) return;
+
+  if (switches.pump) {
+    terminalDisplay.textContent = "УВАГА: НАСОС УВІМКНЕНО! ВИМКНИ ЙОГО";
     terminalDisplay.className = "terminal-screen error";
     return;
   }
 
-  if (state.vent && state.light && state.radio) {
-    terminalDisplay.textContent = `ЖИВЛЕННЯ В НОРМІ · КОД ШЛЮЗУ: ${correctCode}`;
+  if (switches.vent && switches.light && switches.radio) {
+    terminalDisplay.textContent = `ГОТОВО! КОД ДОСТУПУ: ${secretCode}`;
     terminalDisplay.className = "terminal-screen ready";
     return;
   }
 
-  const activeCount = [state.vent, state.light, state.radio].filter(Boolean).length;
-  terminalDisplay.textContent = `СТАТУС: ПІД’ЄДНАНО ${activeCount} З 3 КОНТУРІВ [----]`;
+  const onCount = [switches.vent, switches.light, switches.radio].filter(Boolean).length;
+  terminalDisplay.textContent = `УВІМКНЕНО ПОТРІБНИХ КНОПОК: ${onCount} З 3`;
   terminalDisplay.className = "terminal-screen";
 }
 
 switchButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
-    const key = btn.dataset.switch;
-    state[key] = !state[key];
+    const name = btn.getAttribute("data-switch");
+    if (!name || !(name in switches)) return;
 
-    btn.classList.toggle("active", state[key]);
-    btn.setAttribute("aria-pressed", String(state[key]));
+    switches[name] = !switches[name];
+    const isOn = switches[name];
 
-    const stateLabel = btn.querySelector(".switch-state");
-    if (stateLabel) {
-      stateLabel.textContent = state[key] ? "УВІМК" : "ВИМК";
+    btn.classList.toggle("active", isOn);
+    btn.setAttribute("aria-pressed", String(isOn));
+
+    const label = btn.querySelector(".switch-state");
+    if (label) {
+      label.textContent = isOn ? "УВІМК" : "ВИМК";
     }
 
-    updateBoard();
+    renderTerminal();
   });
 });
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  const userCode = input.value.trim();
-
-  if (userCode === correctCode) {
-    message.style.color = "#74f79f";
-    message.textContent = "Гермозатвор відчинено! Переходимо до кімнати № 5...";
-    window.location.href = next;
-    return;
-  }
-
-  wrongAttempts += 1;
-  message.style.color = "#f3a661";
-  message.textContent = `Невірний код доступу. Спроба ${wrongAttempts} з 3.`;
-
-  if (wrongAttempts >= 3 && hint) {
+if (hintBtn && hint) {
+  hintBtn.addEventListener("click", () => {
     hint.hidden = false;
-  }
-});
+  });
+}
+
+if (form && input) {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const typed = input.value.trim().toUpperCase();
+
+    if (validCodes.has(typed)) {
+      if (message) {
+        message.style.color = "#74f79f";
+        message.textContent = "Код вірний! Переходимо в Кімнату № 5...";
+      }
+      window.location.href = next;
+      return;
+    }
+
+    wrongAttempts += 1;
+    if (message) {
+      message.style.color = "#f3a661";
+      message.textContent = `Невірний код. Спроба ${wrongAttempts} з 3.`;
+    }
+
+    if (wrongAttempts >= 3 && hint) {
+      hint.hidden = false;
+    }
+  });
+}
+
+renderTerminal();
