@@ -2,194 +2,281 @@
 <html lang="uk">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Escape room класу</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071219">
+  <title>Останній рейс — Escape Room</title>
   <style>
     :root {
-      --blue: #1f3a5f;
-      --sign: #f2b705;
-      --paper: #0f172a;
-      --card: rgba(30, 41, 59, 0.88);
-      --ink: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #38bdf8;
+      color-scheme: dark;
+      --ink: #f6f5ec;
+      --muted: #bdced0;
+      --signal: #ffe27d;
+      font: 16px/1.5 system-ui, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: #071219; color: var(--ink); }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--signal); outline-offset: 5px; }
+
+    .platform, .route {
+      min-height: 100svh;
+      display: grid;
+      align-content: center;
+      padding: clamp(24px, 7vw, 112px);
     }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: radial-gradient(circle at 20% 20%, #1e3a8a 0%, var(--paper) 60%, #090d16 100%);
-      color: var(--ink);
-      font: 18px/1.6 "Trebuchet MS", Verdana, sans-serif;
-      overflow: hidden;
+    .platform {
+      isolation: isolate;
       position: relative;
-    }
-
-    /* Контейнер для літаючих загадок на фоні */
-    .bg-riddles {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
       overflow: hidden;
+      background:
+        linear-gradient(90deg, #061017f5 0%, #061017d9 29%, #06101728 79%),
+        linear-gradient(0deg, #061017c9, transparent 40%),
+        url("rooms/room-6/metro.webp") 66% center / cover no-repeat,
+        #122832;
     }
 
-    .bg-riddles span {
-      position: absolute;
-      bottom: -80px;
-      color: rgba(242, 183, 5, 0.14);
-      font-family: monospace;
-      font-weight: bold;
-      user-select: none;
-      animation: floatUp linear infinite;
-    }
-
-    .bg-riddles span:nth-child(1)  { left: 6%;  font-size: 2.2rem; animation-duration: 14s; animation-delay: 0s; }
-    .bg-riddles span:nth-child(2)  { left: 16%; font-size: 1.4rem; animation-duration: 19s; animation-delay: 2s; color: rgba(56, 189, 248, 0.16); }
-    .bg-riddles span:nth-child(3)  { left: 27%; font-size: 2.6rem; animation-duration: 16s; animation-delay: 5s; }
-    .bg-riddles span:nth-child(4)  { left: 38%; font-size: 1.5rem; animation-duration: 21s; animation-delay: 1s; color: rgba(56, 189, 248, 0.15); }
-    .bg-riddles span:nth-child(5)  { left: 50%; font-size: 2.1rem; animation-duration: 15s; animation-delay: 7s; }
-    .bg-riddles span:nth-child(6)  { left: 62%; font-size: 1.7rem; animation-duration: 18s; animation-delay: 3s; color: rgba(56, 189, 248, 0.16); }
-    .bg-riddles span:nth-child(7)  { left: 73%; font-size: 2.4rem; animation-duration: 17s; animation-delay: 6s; }
-    .bg-riddles span:nth-child(8)  { left: 84%; font-size: 1.3rem; animation-duration: 20s; animation-delay: 4s; color: rgba(56, 189, 248, 0.15); }
-    .bg-riddles span:nth-child(9)  { left: 92%; font-size: 2rem;   animation-duration: 13s; animation-delay: 8s; }
-    .bg-riddles span:nth-child(10) { left: 44%; font-size: 1.2rem; animation-duration: 22s; animation-delay: 10s; }
-
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-      }
-      15% {
-        opacity: 1;
-      }
-      85% {
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(-115vh) rotate(360deg);
-        opacity: 0;
-      }
-    }
-
-    .room {
-      width: 100%;
-      max-width: 640px;
-      padding: 40px 32px;
-      background: var(--card);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-top: 5px solid var(--sign);
-      border-radius: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 30px rgba(56, 189, 248, 0.12);
-      position: relative;
-      z-index: 1;
-    }
-
-    .room-num {
+    .intro { position: relative; max-width: 44rem; padding-block: 3rem; }
+    .label {
       display: inline-block;
-      margin: 0 0 16px;
-      padding: 5px 14px;
-      background: var(--sign);
-      color: #14202e;
-      font-size: 0.9rem;
-      font-weight: bold;
-      letter-spacing: 0.6px;
+      color: var(--signal);
+      font: 700 .83rem/1.4 ui-monospace, monospace;
+      letter-spacing: .14em;
       text-transform: uppercase;
-      border-radius: 6px;
-      box-shadow: 0 4px 12px rgba(242, 183, 5, 0.3);
     }
 
-    h1 {
-      margin: 0 0 16px;
-      color: #ffffff;
-      font-size: 2.2rem;
-      line-height: 1.2;
-    }
-
-    p {
-      margin: 0 0 28px;
-      color: var(--muted);
-    }
-
-    button,
-    .btn {
-      padding: 14px 28px;
-      font: inherit;
-      font-weight: bold;
-      color: #14202e;
-      background: linear-gradient(135deg, #f2b705 0%, #fbbf24 100%);
-      border: 0;
-      border-radius: 8px;
+    h1, h2 { margin: .3em 0; letter-spacing: -.055em; line-height: .92; }
+    h1 { font-size: clamp(3.25rem, 10vw, 9rem); text-transform: uppercase; }
+    h2 { font-size: clamp(2.5rem, 6vw, 5rem); }
+    p { color: var(--muted); max-width: 38ch; }
+    .intro p { font-size: clamp(1rem, 2vw, 1.25rem); }
+    .action {
+      display: inline-flex;
+      gap: 1.2rem;
+      align-items: center;
+      margin-top: 1rem;
+      padding: .9rem 1.35rem;
+      color: #142022;
+      background: var(--signal);
+      border: 1px solid var(--signal);
+      border-radius: .3rem;
       text-decoration: none;
-      cursor: pointer;
-      display: inline-block;
-      box-shadow: 0 6px 20px rgba(242, 183, 5, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      font-weight: 750;
     }
 
-    button:hover,
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(242, 183, 5, 0.5);
-      filter: brightness(1.05);
+    .action:hover { background: #fff0b2; }
+    .audio-control { position: absolute; z-index: 2; top: 1.25rem; right: 1.25rem; text-align: right; }
+    .sound {
+      display: inline-grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      color: var(--ink);
+      background: #101b22;
+      border: 1px solid #566a72;
+      border-radius: 50%;
     }
 
-    button:active,
-    .btn:active {
-      transform: translateY(0);
+    .sound[aria-pressed="true"] { color: var(--signal); border-color: var(--signal); }
+    .sound[aria-pressed="true"] .muted, .sound[aria-pressed="false"] .waves { display: none; }
+    #audio-status { margin: .6rem 0 0 auto; padding: .25rem .5rem; background: #101b22; }
+    #audio-status:empty { display: none; }
+
+    .headlights {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 71% 55%, #f9f5d7 0%, #f4da8c54 12%, transparent 42%),
+                  radial-gradient(ellipse at 85% 55%, #f9f5d7 0%, #f4da8c54 12%, transparent 42%);
     }
 
-    button:focus-visible,
-    .btn:focus-visible,
-    #answer:focus-visible {
-      outline: 3px solid #ffffff;
-      outline-offset: 3px;
+    .departing .headlights { animation: approach .45s ease-in both; }
+    @keyframes approach {
+      from { opacity: 0; transform: scale(.55); }
+      to { opacity: .8; transform: scale(1.08); }
     }
 
-    @media (max-width: 480px) {
-      .room {
-        padding: 28px 20px;
-      }
+    .doors, .door { position: fixed; pointer-events: none; }
+    .doors { inset: 0; z-index: 5; overflow: hidden; }
+    .door {
+      position: absolute;
+      inset-block: 0;
+      width: 50.2%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(90deg, #1c2b32, #52626a 55%, #26363d);
+      border: .45rem solid #18262c;
+      box-shadow: inset 0 0 0 2px #8b989b;
+    }
 
-      h1 {
-        font-size: 1.75rem;
-      }
+    .door::before {
+      content: "";
+      width: 60%;
+      height: 38%;
+      border: .5rem solid #18262c;
+      border-radius: 1.5rem;
+      background: linear-gradient(145deg, #254b59, #0c191f 72%);
+      box-shadow: 0 0 0 2px #839297;
+    }
 
-      .btn {
-        width: 100%;
-        text-align: center;
-      }
+    .left { left: 0; transform: translateX(-101%); }
+    .right { right: 0; transform: translateX(101%); }
+    .closing .door, .opening .door { transition: transform .48s cubic-bezier(.65, 0, .2, 1); }
+    .closing .door { transform: translateX(0); }
+
+    .route { background: radial-gradient(ellipse at 60% 0%, #163745, #071219 70%); }
+    .stops {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .85rem;
+      padding: 0;
+      margin: 1.25rem 0 .5rem;
+      max-width: 64rem;
+    }
+
+    .stops li {
+      display: flex;
+      gap: .65rem;
+      align-items: center;
+      padding: .8rem .65rem;
+      color: #dde7e6;
+      border-top: 2px solid #496873;
+    }
+
+    .stops li:first-child { border-color: var(--signal); color: var(--signal); }
+    .stops span { font: 700 .9rem ui-monospace, monospace; }
+    .route .action { justify-self: start; }
+
+    @media (max-width: 640px) {
+      .platform { background-position: center, center, 64% center; }
+      .stops { grid-template-columns: 1fr; gap: 0; }
+      .stops li { border-top: 0; border-left: 2px solid #496873; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .departing .headlights { animation: none; }
+      .closing .door, .opening .door { transition: none; }
     }
   </style>
 </head>
 <body>
-  <div class="bg-riddles" aria-hidden="true">
-    <span>?</span>
-    <span>0101</span>
-    <span>🔑</span>
-    <span>{ }</span>
-    <span>🧩</span>
-    <span>🔒</span>
-    <span>?</span>
-    <span>#CODE</span>
-    <span>⚙️</span>
-    <span>1024</span>
+  <main>
+    <section class="platform" id="platform" aria-labelledby="title">
+      <div class="headlights" aria-hidden="true"></div>
+      <div class="intro">
+        <span class="label">Escape Room класу</span>
+        <h1 id="title">Останній<br>рейс</h1>
+        <p>Потяг уже на платформі. Розгадай загадки, збери коди й дістанься до виходу.</p>
+        <a class="action" id="start" href="rooms/room-1/index.html">Почати квест <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <div class="audio-control" id="audio-control" hidden>
+      <button class="sound" id="sound" type="button" aria-label="Звук потяга" aria-pressed="false" title="Увімкнути звук потяга">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4z"/>
+          <path class="waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
+          <path class="muted" d="m16 10 4 4m0-4-4 4"/>
+        </svg>
+      </button>
+      <audio id="train" src="train-intro.mp3" preload="none"></audio>
+      <p id="audio-status" role="status"></p>
+    </div>
+
+    <section class="route" id="route" hidden aria-labelledby="route-title">
+      <h2 id="route-title" tabindex="-1">Маршрут квесту</h2>
+      <p>Почни з першої кімнати. Розв’язок у кожній відкриває наступну.</p>
+      <ol class="stops">
+        <li><span>01</span> Кібер-лабораторія</li>
+        <li><span>02</span> Vice Beach</li>
+        <li><span>03</span> Аварійний термінал</li>
+        <li><span>04</span> Станція «Смарагдова»</li>
+        <li><span>05</span> Сервер AEGIS</li>
+        <li><span>06</span> Останній потяг</li>
+        <li><span>07</span> Архів бюро</li>
+        <li><span>08</span> Кабінет Архіваріуса</li>
+        <li><span>09</span> Космічний архів</li>
+      </ol>
+      <a class="action" href="rooms/room-1/index.html">Увійти в кімнату 1 <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <div class="doors" id="doors" aria-hidden="true">
+    <div class="door left"></div>
+    <div class="door right"></div>
   </div>
 
-  <main class="room">
-    <p class="room-num">Escape room класу</p>
-    <h1>Вибратися можна тільки разом</h1>
-    <p>Кожна кімната створена окремою групою. Розгадай загадку, отримай код, відчини двері й іди далі.</p>
-    <a class="btn" href="rooms/room-1/index.html">Почати квест</a>
-  </main>
+  <script>
+    const platform = document.querySelector("#platform");
+    const start = document.querySelector("#start");
+    const doors = document.querySelector("#doors");
+    const route = document.querySelector("#route");
+    const routeTitle = document.querySelector("#route-title");
+    const train = document.querySelector("#train");
+    const sound = document.querySelector("#sound");
+    const audioStatus = document.querySelector("#audio-status");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let soundEnabled = false;
+    let starting = false;
+
+    document.querySelector("#audio-control").hidden = false;
+
+    function updateSound() {
+      sound.setAttribute("aria-pressed", String(soundEnabled));
+      sound.title = soundEnabled ? "Вимкнути звук потяга" : "Увімкнути звук потяга";
+    }
+
+    function playSound() {
+      audioStatus.textContent = "";
+      train.play().catch(error => {
+        if (error.name === "AbortError") return;
+        soundEnabled = false;
+        updateSound();
+        audioStatus.textContent = "Звук не завантажився. Натисни на динамік, щоб спробувати ще раз.";
+      });
+    }
+
+    sound.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      updateSound();
+      if (soundEnabled) playSound();
+      else train.pause();
+    });
+
+    function showRoute() {
+      platform.hidden = true;
+      route.hidden = false;
+      doors.classList.replace("closing", "opening");
+      routeTitle.focus();
+      window.scrollTo(0, 0);
+    }
+
+    start.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (starting) return;
+      starting = true;
+
+      if (soundEnabled) {
+        train.currentTime = 0;
+        playSound();
+      }
+
+      if (reducedMotion.matches) {
+        showRoute();
+        return;
+      }
+
+      platform.classList.add("departing");
+      window.setTimeout(() => doors.classList.add("closing"), 330);
+      window.setTimeout(showRoute, 840);
+    });
+  </script>
 </body>
 </html>
