@@ -3,68 +3,105 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Квест-кімната: Кабінет Архіваріуса</title>
+  <title>СЕКТОР 08 // АРХІВНИЙ МОНОЛІТ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="room-wrapper">
+  <main class="monolith-frame">
+    <!-- Верхній технічний колонтитул -->
+    <div class="sys-topbar">
+      <span>SYS.LOC // SECTOR-08</span>
+      <span id="sys-status" class="status-locked">STATUS: LOCKED</span>
+    </div>
+
     <header class="room-header">
-      <h1>Кімната 1: Кабінет Архіваріуса</h1>
-      <p class="subtitle">Огляньте кімнату, знайдіть 4-значний код та відкрийте двері.</p>
+      <h1>СЕКТОР 08 // АРХІВНИЙ МОНОЛІТ</h1>
+      <p class="subtitle">ПРОТОКОЛ ІЗОЛЯЦІЇ АКТИВНИЙ. ВІДНОВІТЬ ЖИВЛЕННЯ, ЗБЕРІТЬ ФРАГМЕНТИ ДАНИХ ТА СИНТЕЗУЙТЕ 4-ЗНАЧНИЙ КЛЮЧ ДОСТУПУ.</p>
     </header>
 
-    <section class="room-scene" aria-label="Сцена квест-кімнати">
-      <button type="button" class="hotspot hotspot-painting" data-item="painting">
-        🖼️ Стара картина
+    <!-- Схема сектору -->
+    <section class="sector-grid" aria-label="Схема сектору">
+      <button type="button" class="node-btn" data-item="monolith">
+        <span class="node-code">[OBJ_01]</span>
+        <span class="node-name">МОНОЛІТНИЙ ЕКРАН</span>
+        <span class="node-state">СХЕМА ШИФРУ</span>
       </button>
 
-      <button type="button" class="hotspot hotspot-bookshelf" data-item="bookshelf">
-        📚 Книжкова полиця
+      <button type="button" class="node-btn" data-item="server" id="node-server">
+        <span class="node-code">[OBJ_02]</span>
+        <span class="node-name">СЕРВЕРНИЙ МАСИВ</span>
+        <span class="node-state" id="server-badge">OFFLINE</span>
       </button>
 
-      <button type="button" class="hotspot hotspot-desk" data-item="desk">
-        📜 Записка на столі
+      <button type="button" class="node-btn" data-item="scanner" id="node-scanner">
+        <span class="node-code">[OBJ_03]</span>
+        <span class="node-name">ДЕШИФРАТОР СТОЛУ</span>
+        <span class="node-state" id="scanner-badge">ЗАШИФРОВАНО</span>
       </button>
 
-      <button type="button" class="hotspot hotspot-door" data-item="door">
-        🚪 Двері з кодовим замком
+      <button type="button" class="node-btn" data-item="door">
+        <span class="node-code">[OBJ_04]</span>
+        <span class="node-name">ГЕРМОШЛЮЗ ВИХОДУ</span>
+        <span class="node-state">ОЧІКУВАННЯ КОДУ</span>
       </button>
     </section>
 
-    <section class="inspect-panel" aria-live="polite">
-      <h2 id="item-title">Огляд кімнати</h2>
+    <!-- Термінал інспекції об'єктів -->
+    <section class="inspect-terminal" aria-live="polite">
+      <div class="terminal-header">
+        <span id="item-tag">// ТЕРМІНАЛ ОГЛЯДУ</span>
+        <span class="blink-cursor">_</span>
+      </div>
+      <h2 id="item-title">ОЧІКУВАННЯ ВИБОРУ ВУЗЛА</h2>
       <p id="item-description">
-        Натисніть на будь-який об’єкт у кімнаті, щоб дослідити його ближче.
+        ОБЕРІТЬ БУДЬ-ЯКИЙ МОДУЛЬ НА СХЕМІ СЕКТОРУ ДЛЯ АНАЛІЗУ ТА ВЗАЄМОДІЇ.
       </p>
+      <!-- Контейнер для інтерактивних дій всередині об'єктів -->
+      <div id="item-action-area" class="action-area hidden"></div>
     </section>
 
-    <section class="lock-panel">
-      <label for="code-input" class="lock-label">Введіть код до дверей (4 цифри):</label>
+    <!-- Панель вводу коду -->
+    <section class="lock-terminal">
+      <div class="lock-header">
+        <label for="code-input" class="lock-label">ВВЕДІТЬ КЛЮЧ ДОСТУПУ [4 СИМВОЛИ]:</label>
+        <span id="attempts-counter" class="attempts">ПОМИЛКИ: 0 / 3</span>
+      </div>
+
       <div class="lock-controls">
         <input
           type="text"
           id="code-input"
           maxlength="4"
           inputmode="numeric"
-          placeholder="••••"
+          placeholder="0000"
           autocomplete="off"
         />
-        <button type="button" id="submit-code-btn">Перевірити</button>
+        <button type="button" id="submit-code-btn">ІНІЦІЮВАТИ ВХІД</button>
       </div>
 
       <p id="feedback-message" class="feedback" aria-live="polite"></p>
-      <p id="attempts-counter" class="attempts">Невдалих спроб: 0 / 3</p>
 
-      <div id="hint-box" class="hint-box hidden" role="region" aria-label="Підказка">
-        <strong>💡 Підказка:</strong>
+      <!-- Кнопка переходу на наступну сторінку квесту (з'являється після перемоги) -->
+      <a href="sector-09.html" id="next-stage-btn" class="next-stage-btn hidden">
+        [ ПЕРЕЙТИ ДО СЕКТОРУ 09 → ]
+      </a>
+
+      <div id="hint-box" class="hint-box hidden" role="region" aria-label="Аварійна підказка">
+        <div class="hint-title">[!] АВАРІЙНИЙ ПРОТОКОЛ ПІДКАЗКИ:</div>
         <p id="hint-text">
-          Шукайте перші дві цифри в <strong>Книжковій полиці</strong>, а останні дві — у <strong>Записці на столі</strong>.
+          1. Увімкніть живлення в <strong>OBJ_02</strong> та проскануйте носій в <strong>OBJ_03</strong>.<br>
+          2. Випишіть значення Δ-1, Δ-2, Δ-3, Δ-4.<br>
+          3. Розставте їх у порядку, вказаному на <strong>OBJ_01</strong>: [Δ-2] [Δ-4] [Δ-1] [Δ-3].
         </p>
       </div>
     </section>
-    <footer class="room-authors">
-      <!-- Замініть зразок іменами та прізвищами всіх авторів кімнати. -->
-      <p><small><strong>Автори кімнати:</strong> Ім’я Прізвище, Ім’я Прізвище</small></p>
+
+    <footer class="room-footer">
+      <span>ARCHIVE_SYS v4.08</span>
+      <span>АВТОРИ СЕКТОРУ 08: ІМ’Я ПРІЗВИЩЕ, ІМ’Я ПРІЗВИЩЕ</span>
     </footer>
   </main>
 
