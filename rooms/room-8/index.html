@@ -1,110 +1,405 @@
-<!DOCTYPE html>
-<html lang="uk">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>СЕКТОР 08 // АРХІВНИЙ МОНОЛІТ</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <main class="monolith-frame">
-    <!-- Верхній технічний колонтитул -->
-    <div class="sys-topbar">
-      <span>SYS.LOC // SECTOR-08</span>
-      <span id="sys-status" class="status-locked">STATUS: LOCKED</span>
-    </div>
+:root {
+  --bg-void: #0A0A0B;
+  --bg-surface: #121214;
+  --bg-elevated: #1A1A1E;
+  --border-hard: #33333A;
+  --border-active: #E4E4E7;
+  --text-primary: #F4F4F5;
+  --text-muted: #8E8E98;
+  --accent-signal: #FF4D00;
+  --accent-signal-hover: #FF6A2B;
+  --status-ok: #00E676;
+  --status-err: #FF2A4B;
+}
 
-    <header class="room-header">
-      <h1>СЕКТОР 08 // АРХІВНИЙ МОНОЛІТ</h1>
-      <p class="subtitle">ПРОТОКОЛ ІЗОЛЯЦІЇ АКТИВНИЙ. ВІДНОВІТЬ ЖИВЛЕННЯ, ЗБЕРІТЬ ФРАГМЕНТИ ДАНИХ ТА СИНТЕЗУЙТЕ 4-ЗНАЧНИЙ КЛЮЧ ДОСТУПУ.</p>
-    </header>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0 !important;
+}
 
-    <!-- Схема сектору -->
-    <section class="sector-grid" aria-label="Схема сектору">
-      <button type="button" class="node-btn" data-item="monolith">
-        <span class="node-code">[OBJ_01]</span>
-        <span class="node-name">МОНОЛІТНИЙ ЕКРАН</span>
-        <span class="node-state">СХЕМА ШИФРУ</span>
-      </button>
+body {
+  font-family: 'JetBrains Mono', monospace;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
 
-      <button type="button" class="node-btn" data-item="server" id="node-server">
-        <span class="node-code">[OBJ_02]</span>
-        <span class="node-name">СЕРВЕРНИЙ МАСИВ</span>
-        <span class="node-state" id="server-badge">OFFLINE</span>
-      </button>
+.monolith-frame {
+  width: 100%;
+  max-width: 880px;
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-hard);
+  padding: 24px;
+  position: relative;
+}
 
-      <button type="button" class="node-btn" data-item="scanner" id="node-scanner">
-        <span class="node-code">[OBJ_03]</span>
-        <span class="node-name">ДЕШИФРАТОР СТОЛУ</span>
-        <span class="node-state" id="scanner-badge">ЗАШИФРОВАНО</span>
-      </button>
+/* Верхня технічна смуга */
+.sys-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-hard);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  letter-spacing: 0.08em;
+}
 
-      <button type="button" class="node-btn" data-item="door">
-        <span class="node-code">[OBJ_04]</span>
-        <span class="node-name">ГЕРМОШЛЮЗ ВИХОДУ</span>
-        <span class="node-state">ОЧІКУВАННЯ КОДУ</span>
-      </button>
-    </section>
+.status-locked {
+  color: var(--accent-signal);
+  font-weight: 700;
+}
 
-    <!-- Термінал інспекції об'єктів -->
-    <section class="inspect-terminal" aria-live="polite">
-      <div class="terminal-header">
-        <span id="item-tag">// ТЕРМІНАЛ ОГЛЯДУ</span>
-        <span class="blink-cursor">_</span>
-      </div>
-      <h2 id="item-title">ОЧІКУВАННЯ ВИБОРУ ВУЗЛА</h2>
-      <p id="item-description">
-        ОБЕРІТЬ БУДЬ-ЯКИЙ МОДУЛЬ НА СХЕМІ СЕКТОРУ ДЛЯ АНАЛІЗУ ТА ВЗАЄМОДІЇ.
-      </p>
-      <!-- Контейнер для інтерактивних дій всередині об'єктів -->
-      <div id="item-action-area" class="action-area hidden"></div>
-    </section>
+.status-unlocked {
+  color: var(--status-ok);
+  font-weight: 700;
+}
 
-    <!-- Панель вводу коду -->
-    <section class="lock-terminal">
-      <div class="lock-header">
-        <label for="code-input" class="lock-label">ВВЕДІТЬ КЛЮЧ ДОСТУПУ [4 СИМВОЛИ]:</label>
-        <span id="attempts-counter" class="attempts">ПОМИЛКИ: 0 / 3</span>
-      </div>
+.room-header {
+  margin-bottom: 24px;
+}
 
-      <div class="lock-controls">
-        <input
-          type="text"
-          id="code-input"
-          maxlength="4"
-          inputmode="numeric"
-          placeholder="0000"
-          autocomplete="off"
-        />
-        <button type="button" id="submit-code-btn">ІНІЦІЮВАТИ ВХІД</button>
-      </div>
+.room-header h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.5rem, 4vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
 
-      <p id="feedback-message" class="feedback" aria-live="polite"></p>
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
 
-      <!-- Кнопка переходу на наступну сторінку квесту (з'являється після перемоги) -->
-      <a href="sector-09.html" id="next-stage-btn" class="next-stage-btn hidden">
-        [ ПЕРЕЙТИ ДО СЕКТОРУ 09 → ]
-      </a>
+/* Модульна сітка об'єктів */
+.sector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
 
-      <div id="hint-box" class="hint-box hidden" role="region" aria-label="Аварійна підказка">
-        <div class="hint-title">[!] АВАРІЙНИЙ ПРОТОКОЛ ПІДКАЗКИ:</div>
-        <p id="hint-text">
-          1. Увімкніть живлення в <strong>OBJ_02</strong> та проскануйте носій в <strong>OBJ_03</strong>.<br>
-          2. Випишіть значення Δ-1, Δ-2, Δ-3, Δ-4.<br>
-          3. Розставте їх у порядку, вказаному на <strong>OBJ_01</strong>: [Δ-2] [Δ-4] [Δ-1] [Δ-3].
-        </p>
-      </div>
-    </section>
+.node-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 104px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hard);
+  padding: 16px;
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
 
-    <footer class="room-footer">
-      <span>ARCHIVE_SYS v4.08</span>
-      <span>АВТОРИ СЕКТОРУ 08: Сидорова Аліса, Валерія Мартиновська, Безсонова Ольга</span>
-    </footer>
-  </main>
+.node-btn:hover {
+  border-color: var(--border-active);
+  background-color: #222227;
+}
 
-  <script src="script.js"></script>
-</body>
-</html>
+.node-btn.active {
+  border: 2px solid var(--accent-signal);
+  background-color: rgba(255, 77, 0, 0.06);
+}
+
+.node-code {
+  font-size: 0.75rem;
+  color: var(--accent-signal);
+  font-weight: 700;
+}
+
+.node-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 6px 0;
+}
+
+.node-state {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-hard);
+  width: 100%;
+  padding-top: 6px;
+}
+
+.node-state.online {
+  color: var(--status-ok);
+}
+
+/* Панель терміналу огляду */
+.inspect-terminal {
+  background-color: var(--bg-void);
+  border: 1px solid var(--border-hard);
+  border-left: 4px solid var(--accent-signal);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.terminal-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.blink-cursor {
+  color: var(--accent-signal);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.inspect-terminal h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+
+.inspect-terminal p {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #D4D4D8;
+}
+
+/* Інтерактивна зона всередині терміналу */
+.action-area {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border-hard);
+}
+
+.mini-action-btn {
+  background-color: transparent;
+  color: var(--accent-signal);
+  border: 1px solid var(--accent-signal);
+  padding: 12px 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mini-action-btn:hover {
+  background-color: var(--accent-signal);
+  color: var(--bg-void);
+}
+
+.mini-action-btn:disabled {
+  border-color: var(--status-ok);
+  color: var(--status-ok);
+  background-color: transparent;
+  cursor: default;
+}
+
+/* Панель замка */
+.lock-terminal {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hard);
+  padding: 20px;
+}
+
+.lock-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.lock-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.attempts {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.lock-controls {
+  display: flex;
+  gap: 12px;
+}
+
+#code-input {
+  width: 180px;
+  min-height: 52px;
+  background-color: var(--bg-void);
+  border: 1px solid var(--border-active);
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-align: center;
+}
+
+#code-input:focus {
+  outline: none;
+  border-color: var(--accent-signal);
+}
+
+#submit-code-btn {
+  flex: 1;
+  min-height: 52px;
+  background-color: var(--accent-signal);
+  color: var(--bg-void);
+  border: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+#submit-code-btn:hover {
+  background-color: var(--accent-signal-hover);
+}
+
+#submit-code-btn:disabled {
+  background-color: var(--border-hard);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.feedback {
+  margin-top: 12px;
+  min-height: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.feedback.error {
+  color: var(--status-err);
+}
+
+.feedback.success {
+  color: var(--status-ok);
+}
+
+/* Кнопка переходу до наступного сектору */
+.next-stage-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  min-height: 54px;
+  padding: 14px 24px;
+  background-color: var(--status-ok);
+  color: var(--bg-void);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  border: 2px solid var(--status-ok);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.next-stage-btn:hover {
+  background-color: transparent;
+  color: var(--status-ok);
+}
+
+.hint-box {
+  margin-top: 16px;
+  padding: 14px;
+  background-color: rgba(255, 77, 0, 0.08);
+  border: 1px solid var(--accent-signal);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.hint-title {
+  color: var(--accent-signal);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Футер */
+.room-footer {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-hard);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* АДАПТАЦІЯ ПІД ТЕЛЕФОН (екрани до 640px) */
+@media (max-width: 640px) {
+  body {
+    padding: 10px;
+    align-items: flex-start;
+  }
+
+  .monolith-frame {
+    padding: 16px;
+    border-width: 1px;
+  }
+
+  .sector-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .node-btn {
+    min-height: 84px;
+    padding: 14px;
+  }
+
+  .inspect-terminal,
+  .lock-terminal {
+    padding: 16px;
+  }
+
+  .lock-controls {
+    flex-direction: column;
+  }
+
+  #code-input,
+  #submit-code-btn,
+  .mini-action-btn,
+  .next-stage-btn {
+    width: 100%;
+  }
+
+  .room-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
