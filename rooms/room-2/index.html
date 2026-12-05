@@ -3,142 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VICE SIGNAL // Кімната 2</title>
+  <title>BREACH PROTOCOL // Кімната 2</title>
   <link rel="stylesheet" href="../../shared/base.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="vice-sky" aria-hidden="true"></div>
-  <div class="vice-sun" aria-hidden="true"></div>
-
-  <!-- Самолёты в закатном небе -->
-  <div class="planes-layer" aria-hidden="true">
-    <svg class="plane plane-1" viewBox="0 0 120 40" fill="none">
-      <path d="M8 22 L44 19 L74 6 L83 6 L66 19 L98 18 L110 11 L115 11 L108 21 L115 29 L110 29 L98 23 L66 23 L83 35 L74 35 L44 24 L8 25 Z" fill="currentColor"/>
-    </svg>
-    <svg class="plane plane-2" viewBox="0 0 120 40" fill="none">
-      <path d="M8 22 L44 19 L74 6 L83 6 L66 19 L98 18 L110 11 L115 11 L108 21 L115 29 L110 29 L98 23 L66 23 L83 35 L74 35 L44 24 L8 25 Z" fill="currentColor"/>
-    </svg>
-  </div>
-
-  <!-- Силуэты небоскрёбов на горизонте -->
-  <div class="city-skyline" aria-hidden="true">
-    <svg viewBox="0 0 1440 260" preserveAspectRatio="none" fill="none">
-      <rect x="0" y="135" width="75" height="125" fill="#140729"/>
-      <rect x="65" y="88" width="90" height="172" fill="#1a0934"/>
-      <polygon points="155,260 155,62 182,42 208,62 208,260" fill="#120524"/>
-      <rect x="200" y="110" width="85" height="150" fill="#1d0a3b"/>
-      <rect x="275" y="48" width="68" height="212" fill="#15072b"/>
-      <line x1="309" y1="48" x2="309" y2="14" stroke="#ff2a85" stroke-width="2"/>
-      <rect x="338" y="96" width="105" height="164" fill="#1c0938"/>
-      <rect x="435" y="128" width="80" height="132" fill="#130626"/>
-      <rect x="510" y="68" width="96" height="192" fill="#210c42"/>
-      <rect x="600" y="104" width="76" height="156" fill="#15072b"/>
-      <rect x="670" y="36" width="84" height="224" fill="#180831"/>
-      <line x1="712" y1="36" x2="712" y2="6" stroke="#00f5d4" stroke-width="2"/>
-      <rect x="748" y="92" width="110" height="168" fill="#1f0b3f"/>
-      <rect x="852" y="120" width="78" height="140" fill="#130626"/>
-      <rect x="924" y="58" width="94" height="202" fill="#1b0936"/>
-      <rect x="1012" y="102" width="88" height="158" fill="#140729"/>
-      <polygon points="1095,260 1095,74 1126,52 1156,74 1156,260" fill="#220d45"/>
-      <rect x="1150" y="84" width="98" height="176" fill="#17082f"/>
-      <rect x="1242" y="116" width="92" height="144" fill="#120524"/>
-      <rect x="1328" y="64" width="112" height="196" fill="#1c0a39"/>
-      <!-- Неоновые окна на башнях -->
-      <g fill="#ff85c0" opacity="0.55">
-        <rect x="168" y="76" width="5" height="10"/>
-        <rect x="180" y="76" width="5" height="10"/>
-        <rect x="168" y="96" width="5" height="10"/>
-        <rect x="290" y="68" width="5" height="12"/>
-        <rect x="304" y="68" width="5" height="12"/>
-        <rect x="528" y="88" width="6" height="10"/>
-        <rect x="544" y="88" width="6" height="10"/>
-        <rect x="686" y="58" width="5" height="12"/>
-        <rect x="702" y="58" width="5" height="12"/>
-        <rect x="942" y="80" width="6" height="10"/>
-        <rect x="1112" y="88" width="5" height="10"/>
-        <rect x="1352" y="86" width="6" height="10"/>
-        <rect x="1368" y="86" width="6" height="10"/>
-      </g>
-      <g fill="#00f5d4" opacity="0.45">
-        <rect x="192" y="96" width="5" height="10"/>
-        <rect x="318" y="88" width="5" height="12"/>
-        <rect x="560" y="108" width="6" height="10"/>
-        <rect x="718" y="78" width="5" height="12"/>
-        <rect x="958" y="100" width="6" height="10"/>
-        <rect x="1126" y="108" width="5" height="10"/>
-        <rect x="1384" y="106" width="6" height="10"/>
-      </g>
-      <rect x="0" y="232" width="1440" height="28" fill="#090314"/>
-    </svg>
-  </div>
+  <div class="net-grid" aria-hidden="true"></div>
+  <div class="net-scanline" aria-hidden="true"></div>
 
   <main class="room">
     <header class="room-header">
-      <span class="wanted-stars" aria-hidden="true">★ ★ ★ ☆ ☆</span>
       <p class="room-num" id="number"></p>
+      <span class="net-tag">BREACH PROTOCOL // ICE LVL-4</span>
     </header>
 
-    <h1>VICE BEACH // ПЕРЕХОПЛЕННЯ</h1>
+    <h1>ПРОТОКОЛ ЗЛАМУ // ВУЗОЛ 02</h1>
 
     <section id="scene">
       <p class="story">
-        Над хмарочосами Вайс-Сіті сідає сонце, а двері схованки на Оушен-Драйв заблоковані електронним замком.
-        Сканер перехопив п'ять поліцейських хвиль із різним рівнем перешкод.
+        Мережевий бар'єр Arasaka активовано. Витягніть кодове слово з матриці 6×6:
+        <strong>починайте з верхнього рядка</strong>, далі чергуйте <strong>стовпець → рядок</strong>.
+        У буфері є <strong>7 слотів</strong> (допускається 1 проміжний перехід), але після першого кліку запускається таймер.
       </p>
 
-      <div class="rule-box">
-        <span class="rule-badge">МІСІЯ // КОД ДОСТУПУ</span>
-        <p>
-          Візьми літери лише з тих хвиль, де рівень перешкод
-          <strong>менший за 90</strong>, і склади з них слово у порядку
-          <strong>зростання</strong> перешкод.
-        </p>
+      <div class="timer-bar">
+        <div class="timer-top">
+          <span>ЧАС ДО БЛОКУВАННЯ ICE (СПРОБ: <span id="attempts-left">3</span>)</span>
+          <strong id="timer-value">40.00</strong>
+        </div>
+        <div class="timer-track">
+          <div id="timer-fill" class="timer-fill"></div>
+        </div>
       </div>
 
-      <ul class="signals">
-        <li>
-          <span class="ch-name">WAVE 01</span>
-          <span class="ch-noise">перешкоди <strong>34</strong></span>
-          <span class="ch-letter">А</span>
-        </li>
-        <li>
-          <span class="ch-name">WAVE 02</span>
-          <span class="ch-noise">перешкоди <strong>82</strong></span>
-          <span class="ch-letter">К</span>
-        </li>
-        <li>
-          <span class="ch-name">WAVE 03</span>
-          <span class="ch-noise">перешкоди <strong>18</strong></span>
-          <span class="ch-letter">М</span>
-        </li>
-        <li>
-          <span class="ch-name">WAVE 04</span>
-          <span class="ch-noise">перешкоди <strong>96</strong></span>
-          <span class="ch-letter">О</span>
-        </li>
-        <li>
-          <span class="ch-name">WAVE 05</span>
-          <span class="ch-noise">перешкоди <strong>59</strong></span>
-          <span class="ch-letter">Я</span>
-        </li>
-      </ul>
+      <div class="breach-hud">
+        <div class="hud-panel">
+          <span class="hud-label">ПОСЛІДОВНІСТЬ ЦІЛІ (6 КОДІВ)</span>
+          <div id="target-seq" class="seq-slots"></div>
+        </div>
+
+        <div class="hud-panel">
+          <span class="hud-label">БУФЕР ЗЛАМУ (7 СЛОТІВ)</span>
+          <div id="buffer-seq" class="seq-slots"></div>
+        </div>
+      </div>
+
+      <div class="breach-status-bar">
+        <span id="step-indicator">СЛОТ 1/7 · ОБЕРІТЬ КОМІРКУ В РЯДКУ 1</span>
+        <div class="breach-actions">
+          <button type="button" id="reset-breach" class="mini-btn">Скинути матрицю</button>
+        </div>
+      </div>
+
+      <div id="matrix-board" class="matrix-board" role="grid" aria-label="Матриця кодів злому 6 на 6"></div>
+
+      <div id="extracted-box" class="extracted-box" hidden>
+        <span>ВИЛУЧЕНЕ СЛОВО:</span>
+        <strong id="extracted-word"></strong>
+        <button type="button" id="fill-answer" class="mini-btn mini-btn-cyan">Вставити в поле</button>
+      </div>
     </section>
 
     <form id="lock">
-      <label for="answer">Введи пароль для злому замка</label>
+      <label for="answer">Введи отримане слово для відкриття виходу</label>
       <div class="lock-row">
-        <input id="answer" name="answer" required autocomplete="off" placeholder="Кодове слово...">
+        <input id="answer" name="answer" required autocomplete="off" placeholder="Введи слово...">
         <button class="btn" type="submit">Зламати</button>
       </div>
     </form>
 
     <p id="message" role="status"></p>
     <p id="hint" hidden>
-      <strong>Підказка з пейджера:</strong> відкинь хвилю з перешкодами 96, а решту чотири розстав від найменшого числа до найбільшого: 18 → 34 → 59 → 82.
+      <strong>Підказка з деки нетраннера:</strong> шукай послідовність
+      <strong>1C → E9 → 55 → 7A → BD → E9</strong>. Почни з <strong>1C</strong> у 1-му рядку (3-й стовпець), далі спускайся вниз по стовпцях і перестрибуй по рядках.
     </p>
     <footer class="room-authors">
-      <!-- Замініть зразок іменами та прізвищами всіх авторів кімнати. -->
       <p><small><strong>Автори кімнати:</strong> Ім’я Прізвище, Ім’я Прізвище</small></p>
     </footer>
   </main>
